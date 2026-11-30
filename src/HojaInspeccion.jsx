@@ -425,84 +425,544 @@ const GEOMETRIA_MODELOS = {
   },
 };
 
+
 /**
- * Estilos propios minimos para ergonomia tactil, grilla tecnica, medidor y marcadores.
- * Complementa a Bootstrap 5 sin depender de hojas externas adicionales.
+ * Paleta de interfaz. Solo afecta la presentacion; no forma parte del payload.
+ */
+const TINTA = '#15202b';
+
+/**
+ * Estilos del componente. Inspirados en la orden de recepcion impresa del taller:
+ * ficha con celdas, lamina tecnica con cajetin y un unico acento de senalizacion.
  */
 const ESTILOS_COMPONENTE = `
   .mecano-shell {
-    background-color: #f4f6f8;
-    color: #0f172a;
+    --m-fondo: #e6eaed;
+    --m-papel: #ffffff;
+    --m-papel-2: #f5f7f9;
+    --m-tinta: #15202b;
+    --m-tinta-2: #2b3a48;
+    --m-acero: #5b6b7a;
+    --m-linea: #c9d2da;
+    --m-linea-suave: #dfe5ea;
+    --m-senal: #ffc72c;
+    --m-senal-tinta: #3b2c00;
+    --m-peligro: #b42318;
+    --m-ok: #1f7a4d;
+    --m-r-sm: 4px;
+    --m-r-md: 8px;
+    --m-r-lg: 12px;
+    --m-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+    --m-texto: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    background-color: var(--m-fondo);
+    color: var(--m-tinta);
     min-height: 100vh;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-
-  .mecano-surface {
-    background-color: #ffffff;
-    border: 1px solid #dce2e8;
-    border-radius: 0.75rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  }
-
-  .mecano-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--m-texto);
+    font-size: 15px;
+    line-height: 1.45;
     font-variant-numeric: tabular-nums;
   }
 
-  .mecano-cat-btn {
-    min-height: 42px;
-    border-radius: 0.5rem;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
-    color: #1e293b;
-    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  .mecano-shell :focus-visible {
+    outline: 3px solid var(--m-tinta);
+    outline-offset: 2px;
+  }
+
+  .mecano-num {
+    font-family: var(--m-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- Barra superior ---------- */
+  .mecano-topbar {
+    background-color: var(--m-tinta);
+    color: #e9eef2;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 3px solid var(--m-senal);
+  }
+
+  .mecano-topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    flex-wrap: wrap;
+  }
+
+  .mecano-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .mecano-logo {
+    font-family: var(--m-display);
+    font-weight: 800;
+    font-size: 1.55rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .mecano-logo-mark {
+    width: 22px;
+    height: 22px;
+    background:
+      repeating-linear-gradient(135deg, var(--m-senal) 0 5px, var(--m-tinta) 5px 10px);
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 2px var(--m-senal);
+  }
+
+  .mecano-titulo {
+    font-family: var(--m-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: #b9c5cf;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mecano-modo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #dbe3e9;
+    white-space: nowrap;
+  }
+
+  .mecano-modo::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #4ade80;
+  }
+
+  .mecano-modo.is-lectura::before {
+    background-color: #9aa8b4;
+  }
+
+  .mecano-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .mecano-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border-radius: var(--m-r-md);
+    border: 1px solid transparent;
+    font-family: var(--m-texto);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
     touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
   }
 
-  .mecano-cat-btn:hover:not(:disabled) {
-    border-color: #94a3b8;
-    background-color: #f8fafc;
+  .mecano-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
-  .mecano-cat-btn.is-active {
-    background-color: #f8fafc;
-    box-shadow: 0 0 0 2px currentColor;
+  .mecano-btn-fantasma {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #e9eef2;
+  }
+
+  .mecano-btn-fantasma:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .mecano-btn-fantasma.is-on {
+    background-color: #e9eef2;
+    color: var(--m-tinta);
+    border-color: #e9eef2;
+  }
+
+  .mecano-btn-peligro-oscuro {
+    background-color: transparent;
+    border-color: rgba(252, 165, 165, 0.45);
+    color: #fecaca;
+  }
+
+  .mecano-btn-peligro-oscuro:hover {
+    background-color: rgba(248, 113, 113, 0.12);
+  }
+
+  .mecano-btn-peligro {
+    background-color: var(--m-peligro);
+    color: #ffffff;
+  }
+
+  .mecano-btn-peligro:hover {
+    background-color: #912018;
+  }
+
+  .mecano-btn-senal {
+    background-color: var(--m-senal);
+    color: var(--m-senal-tinta);
+    font-weight: 700;
+  }
+
+  .mecano-btn-senal:hover {
+    background-color: #ffd45c;
+  }
+
+  .mecano-shell .mecano-topbar :focus-visible {
+    outline-color: var(--m-senal);
+  }
+
+  .mecano-btn-claro {
+    background-color: var(--m-papel);
+    border-color: var(--m-linea);
+    color: var(--m-tinta-2);
+    min-height: 34px;
+    padding: 0 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .mecano-btn-claro:hover:not(:disabled) {
+    border-color: var(--m-acero);
+  }
+
+  .mecano-btn-claro.is-on {
+    background-color: var(--m-tinta);
+    border-color: var(--m-tinta);
+    color: #ffffff;
+  }
+
+  .mecano-btn-icono {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0 0.5rem;
+    background-color: transparent;
+    border-color: var(--m-linea);
+    color: var(--m-acero);
+  }
+
+  .mecano-btn-icono:hover:not(:disabled) {
+    color: var(--m-peligro);
+    border-color: #f1a7a0;
+    background-color: #fff5f4;
+  }
+
+  /* ---------- Ficha de recepcion ---------- */
+  .mecano-ficha {
+    background-color: var(--m-papel);
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr 1fr 1.4fr;
+    overflow: hidden;
+  }
+
+  .mecano-celda {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.85rem 0.55rem;
+    border-right: 1px solid var(--m-linea-suave);
+    min-width: 0;
+    transition: background-color 0.15s ease;
+  }
+
+  .mecano-celda:last-child {
+    border-right: 0;
+  }
+
+  .mecano-celda:focus-within {
+    background-color: #fffbea;
+    box-shadow: inset 0 -3px 0 var(--m-senal);
+  }
+
+  .mecano-celda label {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--m-acero);
+    margin: 0 0 0.1rem;
+  }
+
+  .mecano-celda input {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--m-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--m-tinta);
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+
+  .mecano-celda input::placeholder {
+    color: #aab6c0;
+    font-weight: 500;
+  }
+
+  .mecano-celda input[readonly] {
+    color: var(--m-tinta-2);
+  }
+
+  .mecano-celda-km {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+
+  .mecano-celda-km span {
+    font-family: var(--m-display);
+    color: var(--m-acero);
+    font-size: 0.95rem;
+  }
+
+  .mecano-mayus {
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 991.98px) {
+    .mecano-ficha {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .mecano-celda {
+      border-bottom: 1px solid var(--m-linea-suave);
+    }
+    .mecano-celda:nth-child(2n) {
+      border-right: 0;
+    }
+    .mecano-celda-ancha {
+      grid-column: 1 / -1;
+      border-bottom: 0;
+    }
+  }
+
+  /* ---------- Paneles ---------- */
+  .mecano-panel {
+    background-color: var(--m-papel);
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-lg);
+  }
+
+  .mecano-panel-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem 0.6rem;
+  }
+
+  .mecano-h2 {
+    font-family: var(--m-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--m-tinta);
+  }
+
+  .mecano-sub {
+    font-size: 0.82rem;
+    color: var(--m-acero);
+    margin: 0;
+  }
+
+  /* ---------- Herramientas ---------- */
+  .mecano-herramientas {
+    padding: 0.9rem 1rem 1rem;
+    border-bottom: 1px solid var(--m-linea-suave);
+  }
+
+  .mecano-paleta {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .mecano-tool {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-md);
+    background-color: var(--m-papel);
+    color: var(--m-tinta-2);
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mecano-tool:hover:not(:disabled) {
+    border-color: var(--m-acero);
+  }
+
+  .mecano-tool:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .mecano-tool.is-active {
+    background-color: var(--m-tinta);
+    border-color: var(--m-tinta);
+    color: #ffffff;
+  }
+
+  .mecano-tool.is-active::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--m-senal);
+  }
+
+  .mecano-tecla {
+    flex-shrink: 0;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 0.3rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--m-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .mecano-tool-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+  }
+
+  .mecano-tool-nombre {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mecano-tool-cuenta {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .mecano-ayuda {
+    margin: 0.55rem 0 0;
+    font-size: 0.84rem;
+    color: var(--m-acero);
+    min-height: 1.2em;
+  }
+
+  .mecano-ayuda strong {
+    color: var(--m-tinta-2);
     font-weight: 600;
   }
 
-  .mecano-model-btn {
+  .mecano-carrocerias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .mecano-carroceria {
+    flex-shrink: 0;
     min-height: 34px;
-    border-radius: 0.45rem;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
-    color: #334155;
-    font-size: 0.78rem;
-    padding: 0.25rem 0.6rem;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--m-linea);
+    background-color: var(--m-papel-2);
+    color: var(--m-tinta-2);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
     touch-action: manipulation;
   }
 
-  .mecano-model-btn:hover:not(:disabled) {
-    border-color: #64748b;
-    background-color: #f8fafc;
+  .mecano-carroceria:hover:not(:disabled) {
+    border-color: var(--m-acero);
   }
 
-  .mecano-model-btn.is-active {
-    background-color: #0f172a;
-    border-color: #0f172a;
+  .mecano-carroceria:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .mecano-carroceria.is-active {
+    background-color: var(--m-tinta);
+    border-color: var(--m-tinta);
     color: #ffffff;
     font-weight: 600;
+  }
+
+  @media (max-width: 767.98px) {
+    .mecano-paleta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 420px) {
+    .mecano-paleta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Lamina tecnica ---------- */
+  .mecano-lamina {
+    margin: 1rem;
+    border: 2px solid var(--m-tinta);
+    border-radius: var(--m-r-sm);
+    background-color: var(--m-papel);
+    overflow: hidden;
   }
 
   .mecano-canvas-wrapper {
     position: relative;
     width: 100%;
     aspect-ratio: 880 / 860;
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-    background-size: 16px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 0.625rem;
+    background-color: #fbfcfd;
+    background-image:
+      linear-gradient(rgba(91, 107, 122, 0.13) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 107, 122, 0.13) 1px, transparent 1px),
+      linear-gradient(rgba(91, 107, 122, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 107, 122, 0.06) 1px, transparent 1px);
+    background-size: 10% 10%, 10% 10%, 2% 2%, 2% 2%;
     overflow: hidden;
     touch-action: none;
     user-select: none;
@@ -523,14 +983,73 @@ const ESTILOS_COMPONENTE = `
     user-select: none;
   }
 
+  .mecano-svg .mecano-svg-titulo {
+    font-family: var(--m-display);
+  }
+
+  .mecano-svg .mecano-svg-ref {
+    font-family: var(--m-texto);
+  }
+
+  .mecano-cajetin {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
+    border-top: 2px solid var(--m-tinta);
+    font-size: 0.78rem;
+  }
+
+  .mecano-cajetin > div {
+    padding: 0.35rem 0.65rem 0.4rem;
+    border-right: 1px solid var(--m-tinta);
+    min-width: 0;
+  }
+
+  .mecano-cajetin > div:last-child {
+    border-right: 0;
+  }
+
+  .mecano-cajetin span {
+    display: block;
+    color: var(--m-acero);
+    line-height: 1.2;
+  }
+
+  .mecano-cajetin strong {
+    display: block;
+    font-family: var(--m-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--m-tinta);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 575.98px) {
+    .mecano-lamina {
+      margin: 0.6rem;
+    }
+    .mecano-cajetin {
+      grid-template-columns: 1fr 1fr;
+    }
+    .mecano-cajetin > div:nth-child(2) {
+      border-right: 0;
+    }
+    .mecano-cajetin > div:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--m-tinta);
+    }
+  }
+
+  /* ---------- Marcadores ---------- */
   .mecano-marker {
     position: absolute;
     transform: translate(-50%, -50%);
     aspect-ratio: 1 / 1;
-    min-width: 18px;
-    min-height: 18px;
+    min-width: 20px;
+    min-height: 20px;
     border-radius: 9999px;
-    border: 1.75px solid;
+    border: 2px solid;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -541,19 +1060,19 @@ const ESTILOS_COMPONENTE = `
     -webkit-touch-callout: none;
     transition: box-shadow 0.12s ease;
     z-index: 2;
+    cursor: pointer;
   }
 
-  /* Amplia ligeramente la zona tactil invisible sin agrandar la marca visual inicial */
   .mecano-marker::after {
     content: '';
     position: absolute;
-    inset: -5px;
+    inset: -6px;
     border-radius: 9999px;
   }
 
   .mecano-marker.is-selected {
     z-index: 4;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f172a;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px var(--m-senal), 0 0 0 6px var(--m-tinta);
   }
 
   .mecano-marker.is-holding-delete {
@@ -561,22 +1080,18 @@ const ESTILOS_COMPONENTE = `
   }
 
   @keyframes mecano-hold-pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35);
-    }
-    100% {
-      box-shadow: 0 0 0 8px rgba(185, 28, 28, 0.12);
-    }
+    0% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.4); }
+    100% { box-shadow: 0 0 0 9px rgba(180, 35, 24, 0.12); }
   }
 
   .mecano-marker-draft {
     position: absolute;
     transform: translate(-50%, -50%);
     aspect-ratio: 1 / 1;
-    min-width: 18px;
-    min-height: 18px;
+    min-width: 20px;
+    min-height: 20px;
     border-radius: 9999px;
-    border: 1.75px dashed;
+    border: 2px dashed;
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -585,105 +1100,418 @@ const ESTILOS_COMPONENTE = `
   }
 
   .mecano-marker-num {
-    font-size: 0.62rem;
+    font-family: var(--m-display);
+    font-size: 0.78rem;
     font-weight: 700;
     line-height: 1;
     color: #ffffff;
-    background-color: #0f172a;
+    background-color: var(--m-tinta);
     border-radius: 9999px;
-    min-width: 15px;
-    height: 15px;
-    padding: 0 3px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     pointer-events: none;
   }
 
   .mecano-delete-popover {
     position: absolute;
     z-index: 15;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 0.5rem;
-    padding: 0.375rem;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.22);
+    background-color: var(--m-tinta);
+    color: #ffffff;
+    border-radius: var(--m-r-md);
+    padding: 0.35rem;
+    box-shadow: 0 12px 28px -8px rgba(21, 32, 43, 0.5);
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.35rem;
     white-space: nowrap;
+  }
+
+  .mecano-delete-popover .mecano-btn {
+    min-height: 32px;
+    padding: 0 0.65rem;
+    font-size: 0.82rem;
   }
 
   .mecano-hud-pill {
     position: absolute;
-    top: 0.5rem;
+    top: 0.6rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
-    background-color: rgba(15, 23, 42, 0.9);
-    color: #f8fafc;
-    font-size: 0.75rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: 9999px;
+    background-color: var(--m-tinta);
+    color: #f3f6f8;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
     pointer-events: none;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
-  .mecano-defect-item {
-    border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
-    background-color: #ffffff;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+  .mecano-hud-pill i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
   }
 
-  .mecano-defect-item.is-selected {
-    border-color: #0f172a;
-    background-color: #f8fafc;
+  /* ---------- Combustible ---------- */
+  .mecano-combustible {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.2rem 1rem 1rem;
   }
 
-  .mecano-fuel-btn {
+  .mecano-combustible-lectura {
+    font-family: var(--m-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--m-tinta);
+  }
+
+  .mecano-combustible-lectura small {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--m-acero);
+    margin-left: 0.3rem;
+  }
+
+  .mecano-reserva {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--m-peligro);
+    background-color: #fdecea;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+  }
+
+  .mecano-niveles {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.3rem;
+    margin: 0.6rem 0 0.35rem;
+  }
+
+  .mecano-nivel {
     min-height: 34px;
-    min-width: 42px;
-    font-size: 0.75rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 0.375rem;
-    background-color: #ffffff;
-    color: #334155;
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-sm);
+    background-color: var(--m-papel);
+    color: var(--m-tinta-2);
+    font-family: var(--m-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
     touch-action: manipulation;
   }
 
-  .mecano-fuel-btn.is-active {
-    background-color: #0f172a;
-    border-color: #0f172a;
+  .mecano-nivel:hover:not(:disabled) {
+    border-color: var(--m-acero);
+  }
+
+  .mecano-nivel:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .mecano-nivel.is-active {
+    background-color: var(--m-tinta);
+    border-color: var(--m-tinta);
     color: #ffffff;
+  }
+
+  .mecano-range {
+    width: 100%;
+    accent-color: var(--m-tinta);
+  }
+
+  @media (max-width: 420px) {
+    .mecano-combustible {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .mecano-combustible > div:last-child {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Lista de averias ---------- */
+  .mecano-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: 430px;
+    overflow-y: auto;
+  }
+
+  .mecano-defect-item {
+    position: relative;
+    border: 1px solid var(--m-linea-suave);
+    border-left-width: 4px;
+    border-radius: var(--m-r-md);
+    background-color: var(--m-papel);
+    padding: 0.6rem 0.7rem 0.65rem 0.75rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .mecano-defect-item.is-selected {
+    background-color: #fffbea;
+    border-top-color: var(--m-senal);
+    border-right-color: var(--m-senal);
+    border-bottom-color: var(--m-senal);
+  }
+
+  .mecano-defect-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mecano-defect-num {
+    font-family: var(--m-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 1.6rem;
+    color: var(--m-tinta);
+  }
+
+  .mecano-defect-info {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+  }
+
+  .mecano-defect-info strong {
     font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .mecano-defect-info span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--m-acero);
+  }
+
+  .mecano-defect-obs {
+    margin-top: 0.5rem;
+    width: 100%;
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-sm);
+    padding: 0.4rem 0.55rem;
+    font-family: var(--m-texto);
+    font-size: 0.88rem;
+    color: var(--m-tinta);
+    background-color: var(--m-papel);
+  }
+
+  .mecano-defect-obs:focus {
+    border-color: var(--m-tinta);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 199, 44, 0.45);
+  }
+
+  .mecano-defect-obs-lectura {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    color: var(--m-tinta-2);
+  }
+
+  .mecano-defect-obs-lectura.is-vacia {
+    color: var(--m-acero);
+    font-style: italic;
+  }
+
+  .mecano-vacio {
+    margin: 0 1rem 1rem;
+    border: 1.5px dashed var(--m-linea);
+    border-radius: var(--m-r-md);
+    padding: 1.4rem 1rem;
+    text-align: center;
+    color: var(--m-acero);
+    font-size: 0.9rem;
+  }
+
+  .mecano-vacio strong {
+    display: block;
+    font-family: var(--m-display);
+    font-size: 1.15rem;
+    color: var(--m-tinta-2);
+    margin-bottom: 0.2rem;
+  }
+
+  .mecano-contador {
+    font-family: var(--m-display);
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--m-tinta);
+    color: #ffffff;
+  }
+
+  /* ---------- JSON ---------- */
+  .mecano-json > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .mecano-json > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mecano-json-chevron {
+    transition: transform 0.2s ease;
+    color: var(--m-acero);
+    flex-shrink: 0;
+  }
+
+  .mecano-json[open] .mecano-json-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mecano-json-cuerpo {
+    padding: 0 1rem 1rem;
+  }
+
+  .mecano-json-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .mecano-segmento {
+    display: inline-flex;
+    border: 1px solid var(--m-linea);
+    border-radius: var(--m-r-md);
+    padding: 2px;
+    background-color: var(--m-papel-2);
+  }
+
+  .mecano-segmento button {
+    border: 0;
+    background: transparent;
+    min-height: 30px;
+    padding: 0 0.7rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--m-acero);
+    cursor: pointer;
+  }
+
+  .mecano-segmento button.is-on {
+    background-color: var(--m-papel);
+    color: var(--m-tinta);
+    box-shadow: 0 1px 2px rgba(21, 32, 43, 0.15);
   }
 
   .mecano-json-pre {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    border-radius: 0.5rem;
-    padding: 0.875rem;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    max-height: 280px;
+    background-color: var(--m-tinta);
+    color: #d9e2e9;
+    border-radius: var(--m-r-md);
+    padding: 0.9rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    max-height: 320px;
     overflow: auto;
     margin: 0;
   }
 
+  /* ---------- Aviso ---------- */
+  .mecano-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--m-tinta);
+    color: #ffffff;
+    padding: 0.7rem 0.7rem 0.7rem 1rem;
+    border-radius: var(--m-r-md);
+    border-left: 4px solid #4ade80;
+    box-shadow: 0 16px 36px -12px rgba(21, 32, 43, 0.6);
+    font-size: 0.92rem;
+    animation: mecano-toast-in 0.22s ease-out;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .mecano-toast button {
+    border: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes mecano-toast-in {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mecano-shell *,
+    .mecano-toast {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
   @media (max-width: 575.98px) {
-    .mecano-marker-num {
-      font-size: 0.58rem;
-      min-width: 14px;
-      height: 14px;
+    .mecano-titulo {
+      display: none;
+    }
+    .mecano-acciones {
+      width: 100%;
+    }
+    .mecano-acciones .mecano-btn-senal {
+      margin-left: auto;
     }
   }
 `;
 
 function IconoBasura() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="3 6 5 6 21 6" />
       <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
       <path d="M10 11v6" />
@@ -695,7 +1523,7 @@ function IconoBasura() {
 
 function IconoCandado({ abierto }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
       {abierto ? (
         <path d="M7 11V7a5 5 0 0 1 9.9-1" />
@@ -708,7 +1536,7 @@ function IconoCandado({ abierto }) {
 
 function IconoGuardar() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
       <polyline points="17 21 17 13 7 13 7 21" />
       <polyline points="7 3 7 8 15 8" />
@@ -725,78 +1553,69 @@ function IconoCopiar() {
   );
 }
 
+function IconoChevron() {
+  return (
+    <svg className="mecano-json-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
+
+function IconoCerrar() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <line x1="6" y1="6" x2="18" y2="18" />
+      <line x1="18" y1="6" x2="6" y2="18" />
+    </svg>
+  );
+}
+
 /**
- * Medidor grafico semicircular de nivel de combustible con aguja dinamica.
+ * Medidor semicircular de combustible: arco de nivel, zona de reserva y aguja.
  */
 function MedidorGasolinaSVG({ porcentaje }) {
   const nivel = limitar(porcentaje, 0, 100);
-  // Angulo en radianes de pi (izquierda E) a 0 (derecha F)
   const rad = Math.PI * (1 - nivel / 100);
-  const cx = 70;
-  const cy = 62;
-  const radioAguja = 40;
+  const cx = 80;
+  const cy = 78;
+  const radio = 60;
+  const radioAguja = 48;
   const puntaX = cx + Math.cos(rad) * radioAguja;
   const puntaY = cy - Math.sin(rad) * radioAguja;
   const enReserva = nivel <= 15;
+  const arco = `M ${cx - radio} ${cy} A ${radio} ${radio} 0 0 1 ${cx + radio} ${cy}`;
 
   return (
-    <svg width="140" height="76" viewBox="0 0 140 76" aria-hidden="true">
-      {/* Arco base */}
+    <svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true">
+      <path d={arco} fill="none" stroke="#e3e8ec" strokeWidth="12" />
+      <path d={arco} fill="none" stroke="#f3b4ad" strokeWidth="12" pathLength="100" strokeDasharray="15 100" />
       <path
-        d="M 20 62 A 50 50 0 0 1 120 62"
+        d={arco}
         fill="none"
-        stroke="#e2e8f0"
-        strokeWidth="8"
-        strokeLinecap="round"
+        stroke={enReserva ? '#b42318' : TINTA}
+        strokeWidth="12"
+        pathLength="100"
+        strokeDasharray={`${nivel} 100`}
       />
-      {/* Zona de reserva (E hasta ~18%) */}
-      <path
-        d="M 20 62 A 50 50 0 0 1 28 35"
-        fill="none"
-        stroke="#dc2626"
-        strokeWidth="8"
-        strokeLinecap="round"
-      />
-      {/* Marcas de cuartos */}
       {[0, 0.25, 0.5, 0.75, 1].map((t) => {
         const ang = Math.PI * (1 - t);
-        const x1 = cx + Math.cos(ang) * 43;
-        const y1 = cy - Math.sin(ang) * 43;
-        const x2 = cx + Math.cos(ang) * 53;
-        const y2 = cy - Math.sin(ang) * 53;
         return (
           <line
             key={t}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke="#475569"
-            strokeWidth={t === 0 || t === 0.5 || t === 1 ? '2' : '1.2'}
+            x1={cx + Math.cos(ang) * 68}
+            y1={cy - Math.sin(ang) * 68}
+            x2={cx + Math.cos(ang) * (t === 0 || t === 0.5 || t === 1 ? 76 : 73)}
+            y2={cy - Math.sin(ang) * (t === 0 || t === 0.5 || t === 1 ? 76 : 73)}
+            stroke="#5b6b7a"
+            strokeWidth="1.6"
           />
         );
       })}
-      {/* Etiquetas E / 1/2 / F */}
-      <text x="14" y="72" fontSize="10" fontWeight="700" fill="#b91c1c" textAnchor="middle">
-        E
-      </text>
-      <text x="70" y="10" fontSize="9" fontWeight="700" fill="#475569" textAnchor="middle">
-        1/2
-      </text>
-      <text x="126" y="72" fontSize="10" fontWeight="700" fill="#0f172a" textAnchor="middle">
-        F
-      </text>
-      {/* Aguja */}
-      <line
-        x1={cx}
-        y1={cy}
-        x2={puntaX}
-        y2={puntaY}
-        stroke={enReserva ? '#b91c1c' : '#0f172a'}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <circle cx={cx} cy={cy} r="5" fill="#0f172a" />
+      <text x="12" y="93" fontSize="12" fontWeight="700" fill="#b42318" textAnchor="middle" fontFamily="Barlow Condensed, sans-serif">E</text>
+      <text x="148" y="93" fontSize="12" fontWeight="700" fill={TINTA} textAnchor="middle" fontFamily="Barlow Condensed, sans-serif">F</text>
+      <line x1={cx} y1={cy} x2={puntaX} y2={puntaY} stroke={enReserva ? '#b42318' : TINTA} strokeWidth="3" strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r="6" fill={TINTA} />
+      <circle cx={cx} cy={cy} r="2.2" fill="#ffc72c" />
     </svg>
   );
 }
@@ -806,17 +1625,17 @@ function MedidorGasolinaSVG({ porcentaje }) {
  * Se reutiliza reflejado horizontalmente para Lateral Derecha (Copiloto).
  */
 function PerfilLateral({ cfg, mostrarTapaCombustible }) {
-  const trazoPrincipal = '#334155';
-  const trazoSecundario = '#64748b';
+  const trazoPrincipal = '#1c2a38';
+  const trazoSecundario = '#5b6b7a';
   const rellenoCarroceria = '#ffffff';
-  const rellenoCristal = '#e2e8f0';
-  const rellenoLlanta = '#1e293b';
-  const rellenoRin = '#cbd5e1';
+  const rellenoCristal = '#d6e4ef';
+  const rellenoLlanta = '#1c2a38';
+  const rellenoRin = '#b8c4ce';
 
   return (
     <g>
       {/* Suelo de referencia */}
-      <line x1="90" y1="176" x2="790" y2="176" stroke="#cbd5e1" strokeWidth="1.2" />
+      <line x1="90" y1="176" x2="790" y2="176" stroke="#b8c4ce" strokeWidth="1.2" />
 
       {/* Rieles de techo si aplica */}
       {cfg.rielesTecho && (
@@ -834,8 +1653,8 @@ function PerfilLateral({ cfg, mostrarTapaCombustible }) {
       {/* Cabeceras y barra antivuelco para descapotable */}
       {cfg.asientosAbiertos && (
         <g>
-          <rect x="424" y="54" width="16" height="28" rx="4" fill="#cbd5e1" stroke={trazoPrincipal} strokeWidth="1.4" />
-          <rect x="520" y="56" width="15" height="26" rx="4" fill="#cbd5e1" stroke={trazoPrincipal} strokeWidth="1.4" />
+          <rect x="424" y="54" width="16" height="28" rx="4" fill="#b8c4ce" stroke={trazoPrincipal} strokeWidth="1.4" />
+          <rect x="520" y="56" width="15" height="26" rx="4" fill="#b8c4ce" stroke={trazoPrincipal} strokeWidth="1.4" />
           <path d="M 556 82 L 560 56 A 8 8 0 0 1 576 56 L 578 82" fill="none" stroke={trazoPrincipal} strokeWidth="2.2" />
         </g>
       )}
@@ -950,11 +1769,11 @@ function PlanoVehiculoSVG({ modeloId }) {
   const t = cfg.trasera;
   const s = cfg.superior;
 
-  const trazoPrincipal = '#334155';
-  const trazoSecundario = '#64748b';
+  const trazoPrincipal = '#1c2a38';
+  const trazoSecundario = '#5b6b7a';
   const rellenoCarroceria = '#ffffff';
-  const rellenoCristal = '#e2e8f0';
-  const rellenoLlanta = '#1e293b';
+  const rellenoCristal = '#d6e4ef';
+  const rellenoLlanta = '#1c2a38';
 
   const fTechoL = 104 + f.techoInset;
   const fTechoR = 336 - f.techoInset;
@@ -974,17 +1793,17 @@ function PlanoVehiculoSVG({ modeloId }) {
       aria-label={`Diagrama técnico de ${MAPA_MODELOS[modeloId]?.etiqueta || 'vehículo'} con vistas frontal, trasera, superior y laterales`}
     >
       {/* Lineas divisorias de cuadrante tecnico */}
-      <line x1="440" y1="8" x2="440" y2="218" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="5 5" />
-      <line x1="16" y1="224" x2="864" y2="224" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="5 5" />
-      <line x1="16" y1="456" x2="864" y2="456" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="5 5" />
-      <line x1="16" y1="658" x2="864" y2="658" stroke="#cbd5e1" strokeWidth="1" strokeDasharray="5 5" />
+      <line x1="440" y1="8" x2="440" y2="218" stroke="#b8c4ce" strokeWidth="1" strokeDasharray="5 5" />
+      <line x1="16" y1="224" x2="864" y2="224" stroke="#b8c4ce" strokeWidth="1" strokeDasharray="5 5" />
+      <line x1="16" y1="456" x2="864" y2="456" stroke="#b8c4ce" strokeWidth="1" strokeDasharray="5 5" />
+      <line x1="16" y1="658" x2="864" y2="658" stroke="#b8c4ce" strokeWidth="1" strokeDasharray="5 5" />
 
       {/* ============================================================
           VISTA FRONTAL (Cuadrante superior izquierdo)
          ============================================================ */}
       <g>
-        <text x="220" y="22" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" letterSpacing="1.2">
-          FRONTAL
+        <text x="220" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+          Frontal
         </text>
         {/* Llantas */}
         <rect x="96" y={f.cuerpoBottomY - 4} width="34" height="24" rx="5" fill={rellenoLlanta} />
@@ -997,8 +1816,8 @@ function PlanoVehiculoSVG({ modeloId }) {
         {f.sinTecho ? (
           <g>
             {/* Cabeceras visibles al ser descapotable */}
-            <rect x="150" y="70" width="20" height="22" rx="4" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
-            <rect x="270" y="70" width="20" height="22" rx="4" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x="150" y="70" width="20" height="22" rx="4" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x="270" y="70" width="20" height="22" rx="4" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
             <path
               d={`M ${fTechoL} ${f.techoY} L ${fTechoR} ${f.techoY} L 332 ${f.parabrisasBottomY} L 108 ${f.parabrisasBottomY} Z`}
               fill={rellenoCristal}
@@ -1043,12 +1862,12 @@ function PlanoVehiculoSVG({ modeloId }) {
         {/* Faros y parrilla */}
         <path d={`M 100 ${f.parabrisasBottomY + 14} L 148 ${f.parabrisasBottomY + 18} L 142 ${f.parabrisasBottomY + 34} L 97 ${f.parabrisasBottomY + 32} Z`} fill={rellenoCristal} stroke={trazoPrincipal} strokeWidth="1.6" />
         <path d={`M 340 ${f.parabrisasBottomY + 14} L 292 ${f.parabrisasBottomY + 18} L 298 ${f.parabrisasBottomY + 34} L 343 ${f.parabrisasBottomY + 32} Z`} fill={rellenoCristal} stroke={trazoPrincipal} strokeWidth="1.6" />
-        <rect x="170" y={f.parabrisasBottomY + 16} width="100" height={f.parrillaH} rx="5" fill="#f1f5f9" stroke={trazoPrincipal} strokeWidth="1.6" />
+        <rect x="170" y={f.parabrisasBottomY + 16} width="100" height={f.parrillaH} rx="5" fill="#eef2f5" stroke={trazoPrincipal} strokeWidth="1.6" />
         <line x1="175" y1={f.parabrisasBottomY + 24} x2="265" y2={f.parabrisasBottomY + 24} stroke={trazoSecundario} strokeWidth="1.2" />
         <line x1="175" y1={f.parabrisasBottomY + 32} x2="265" y2={f.parabrisasBottomY + 32} stroke={trazoSecundario} strokeWidth="1.2" />
         {/* Placa y defensa */}
         <line x1="94" y1={f.cuerpoBottomY - 26} x2="346" y2={f.cuerpoBottomY - 26} stroke={trazoSecundario} strokeWidth="1.2" />
-        <rect x="188" y={f.cuerpoBottomY - 21} width="64" height="14" rx="2" fill="#f8fafc" stroke={trazoSecundario} strokeWidth="1.2" />
+        <rect x="188" y={f.cuerpoBottomY - 21} width="64" height="14" rx="2" fill="#f6f8fa" stroke={trazoSecundario} strokeWidth="1.2" />
         <rect x="104" y={f.cuerpoBottomY - 22} width="28" height="11" rx="3" fill={rellenoCristal} stroke={trazoSecundario} strokeWidth="1.2" />
         <rect x="308" y={f.cuerpoBottomY - 22} width="28" height="11" rx="3" fill={rellenoCristal} stroke={trazoSecundario} strokeWidth="1.2" />
       </g>
@@ -1057,8 +1876,8 @@ function PlanoVehiculoSVG({ modeloId }) {
           VISTA TRASERA (Cuadrante superior derecho)
          ============================================================ */}
       <g>
-        <text x="660" y="22" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" letterSpacing="1.2">
-          TRASERA
+        <text x="660" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+          Trasera
         </text>
         {/* Llantas */}
         <rect x="536" y={t.cuerpoBottomY - 4} width="34" height="24" rx="5" fill={rellenoLlanta} />
@@ -1070,8 +1889,8 @@ function PlanoVehiculoSVG({ modeloId }) {
         {/* Parte superior segun carroceria */}
         {t.tipo === 'descapotable' ? (
           <g>
-            <rect x="590" y="70" width="20" height="22" rx="4" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
-            <rect x="710" y="70" width="20" height="22" rx="4" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x="590" y="70" width="20" height="22" rx="4" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x="710" y="70" width="20" height="22" rx="4" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
             <path d="M 588 64 L 732 64 L 764 106 L 556 106 Z" fill={rellenoCristal} stroke={trazoPrincipal} strokeWidth="2" />
           </g>
         ) : (
@@ -1119,7 +1938,7 @@ function PlanoVehiculoSVG({ modeloId }) {
         <path d={`M 782 ${t.cristalBottomY + 10} L 736 ${t.cristalBottomY + 14} L 740 ${t.cristalBottomY + 34} L 784 ${t.cristalBottomY + 32} Z`} fill="#fee2e2" stroke={trazoPrincipal} strokeWidth="1.6" />
 
         {/* Portaplacas y defensa trasera */}
-        <rect x="628" y={t.cristalBottomY + 16} width="64" height="19" rx="3" fill="#f8fafc" stroke={trazoSecundario} strokeWidth="1.3" />
+        <rect x="628" y={t.cristalBottomY + 16} width="64" height="19" rx="3" fill="#f6f8fa" stroke={trazoSecundario} strokeWidth="1.3" />
         <line x1="534" y1={t.cuerpoBottomY - 26} x2="786" y2={t.cuerpoBottomY - 26} stroke={trazoSecundario} strokeWidth="1.2" />
         <rect x="550" y={t.cuerpoBottomY - 18} width="26" height="7" rx="2" fill="#fecaca" stroke={trazoSecundario} strokeWidth="1" />
         <rect x="744" y={t.cuerpoBottomY - 18} width="26" height="7" rx="2" fill="#fecaca" stroke={trazoSecundario} strokeWidth="1" />
@@ -1129,14 +1948,14 @@ function PlanoVehiculoSVG({ modeloId }) {
           VISTA SUPERIOR (Techo, cofre, cajuela / batea / cabina)
          ============================================================ */}
       <g>
-        <text x="440" y="244" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" letterSpacing="1.2">
-          SUPERIOR
+        <text x="440" y="244" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+          Superior
         </text>
-        <text x="86" y="346" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="600">
-          FRENTE
+        <text x="86" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+          Frente
         </text>
-        <text x="794" y="346" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="600">
-          ATRÁS
+        <text x="794" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+          Atrás
         </text>
 
         {/* Espejos */}
@@ -1171,21 +1990,21 @@ function PlanoVehiculoSVG({ modeloId }) {
         {/* Techo o interior abierto (Descapotable) */}
         {s.tipo === 'descapotable' ? (
           <g>
-            <rect x={s.parabrisasFinX} y={supTop + 24} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 48} rx="8" fill="#f1f5f9" stroke={trazoPrincipal} strokeWidth="1.7" />
+            <rect x={s.parabrisasFinX} y={supTop + 24} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 48} rx="8" fill="#eef2f5" stroke={trazoPrincipal} strokeWidth="1.7" />
             {/* Asientos delanteros y traseros */}
-            <rect x={s.parabrisasFinX + 44} y={supTop + 34} width="44" height="36" rx="6" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
-            <rect x={s.parabrisasFinX + 44} y={supBot - 70} width="44" height="36" rx="6" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
-            <rect x={s.parabrisasFinX + 132} y={supTop + 36} width="38" height="34" rx="5" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
-            <rect x={s.parabrisasFinX + 132} y={supBot - 70} width="38" height="34" rx="5" fill="#cbd5e1" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x={s.parabrisasFinX + 44} y={supTop + 34} width="44" height="36" rx="6" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x={s.parabrisasFinX + 44} y={supBot - 70} width="44" height="36" rx="6" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x={s.parabrisasFinX + 132} y={supTop + 36} width="38" height="34" rx="5" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
+            <rect x={s.parabrisasFinX + 132} y={supBot - 70} width="38" height="34" rx="5" fill="#b8c4ce" stroke={trazoSecundario} strokeWidth="1.2" />
             <path d={`M ${s.techoFinX} ${supTop + 20} L ${s.atrasX - 26} ${supTop + 24} L ${s.atrasX - 26} ${supBot - 24} L ${s.techoFinX} ${supBot - 20}`} fill="none" stroke={trazoSecundario} strokeWidth="1.3" />
           </g>
         ) : s.tipo === 'pickup' ? (
           <g>
             {/* Cabina */}
-            <rect x={s.parabrisasFinX} y={supTop + 22} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 44} rx="5" fill="#f8fafc" stroke={trazoPrincipal} strokeWidth="1.7" />
+            <rect x={s.parabrisasFinX} y={supTop + 22} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 44} rx="5" fill="#f6f8fa" stroke={trazoPrincipal} strokeWidth="1.7" />
             <rect x={s.techoFinX} y={supTop + 26} width={s.medallonFinX - s.techoFinX} height={supBot - supTop - 52} fill={rellenoCristal} stroke={trazoPrincipal} strokeWidth="1.5" />
             {/* Batea abierta con nervaduras */}
-            <rect x={s.medallonFinX + 8} y={supTop + 14} width={s.atrasX - s.medallonFinX - 24} height={supBot - supTop - 28} rx="4" fill="#e2e8f0" stroke={trazoPrincipal} strokeWidth="1.7" />
+            <rect x={s.medallonFinX + 8} y={supTop + 14} width={s.atrasX - s.medallonFinX - 24} height={supBot - supTop - 28} rx="4" fill="#d6e4ef" stroke={trazoPrincipal} strokeWidth="1.7" />
             {[0.25, 0.5, 0.75].map((ratio) => {
               const yLinea = supTop + 14 + (supBot - supTop - 28) * ratio;
               return (
@@ -1195,7 +2014,7 @@ function PlanoVehiculoSVG({ modeloId }) {
                   y1={yLinea}
                   x2={s.atrasX - 24}
                   y2={yLinea}
-                  stroke="#94a3b8"
+                  stroke="#9aa8b4"
                   strokeWidth="1.2"
                 />
               );
@@ -1203,15 +2022,15 @@ function PlanoVehiculoSVG({ modeloId }) {
           </g>
         ) : (
           <g>
-            <rect x={s.parabrisasFinX} y={supTop + 24} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 48} rx="6" fill="#f8fafc" stroke={trazoPrincipal} strokeWidth="1.7" />
+            <rect x={s.parabrisasFinX} y={supTop + 24} width={s.techoFinX - s.parabrisasFinX} height={supBot - supTop - 48} rx="6" fill="#f6f8fa" stroke={trazoPrincipal} strokeWidth="1.7" />
             {s.tipo === 'furgoneta' ? (
               <>
-                <line x1={s.parabrisasFinX + 60} y1={supTop + 34} x2={s.techoFinX - 30} y2={supTop + 34} stroke="#cbd5e1" strokeWidth="2" />
-                <line x1={s.parabrisasFinX + 60} y1={supBot - 34} x2={s.techoFinX - 30} y2={supBot - 34} stroke="#cbd5e1" strokeWidth="2" />
+                <line x1={s.parabrisasFinX + 60} y1={supTop + 34} x2={s.techoFinX - 30} y2={supTop + 34} stroke="#b8c4ce" strokeWidth="2" />
+                <line x1={s.parabrisasFinX + 60} y1={supBot - 34} x2={s.techoFinX - 30} y2={supBot - 34} stroke="#b8c4ce" strokeWidth="2" />
               </>
             ) : (
               <>
-                <rect x={s.parabrisasFinX + 34} y={supTop + 38} width="64" height={supBot - supTop - 76} rx="4" fill="none" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />
+                <rect x={s.parabrisasFinX + 34} y={supTop + 38} width="64" height={supBot - supTop - 76} rx="4" fill="none" stroke="#9aa8b4" strokeWidth="1.2" strokeDasharray="4 3" />
                 <path
                   d={`M ${s.techoFinX} ${supTop + 24} L ${s.medallonFinX} ${supTop + 18} C ${s.medallonFinX + 8} ${supTop + 48} ${s.medallonFinX + 8} ${supBot - 48} ${s.medallonFinX} ${supBot - 18} L ${s.techoFinX} ${supBot - 24} Z`}
                   fill={rellenoCristal}
@@ -1229,11 +2048,11 @@ function PlanoVehiculoSVG({ modeloId }) {
           LATERAL IZQUIERDA - PILOTO (Frente a la izquierda)
          ============================================================ */}
       <g>
-        <text x="440" y="472" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" letterSpacing="1.2">
-          LATERAL IZQUIERDA (PILOTO)
+        <text x="440" y="472" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+          Lateral izquierda (piloto)
         </text>
-        <text x="84" y="576" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="600">
-          FRENTE
+        <text x="84" y="576" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+          Frente
         </text>
         <g transform="translate(0, 460)">
           <PerfilLateral cfg={cfg.lateral} mostrarTapaCombustible={false} />
@@ -1244,11 +2063,11 @@ function PlanoVehiculoSVG({ modeloId }) {
           LATERAL DERECHA - COPILOTO (Frente a la derecha)
          ============================================================ */}
       <g>
-        <text x="440" y="674" textAnchor="middle" fill="#475569" fontSize="12" fontWeight="700" letterSpacing="1.2">
-          LATERAL DERECHA (COPILOTO)
+        <text x="440" y="674" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+          Lateral derecha (copiloto)
         </text>
-        <text x="796" y="778" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="600">
-          FRENTE
+        <text x="796" y="778" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+          Frente
         </text>
         <g transform="translate(880, 662) scale(-1, 1)">
           <PerfilLateral cfg={cfg.lateral} mostrarTapaCombustible={true} />
@@ -1656,461 +2475,405 @@ export default function HojaInspeccion({
   const categoriaSeleccionadaObj = MAPA_CATEGORIAS[categoriaActiva] || CATEGORIAS_AVERIA[0];
   const etiquetaCombustible = formatearEtiquetaCombustible(combustible);
 
+  // Derivados solo de presentacion (no alteran el payload)
+  const conteoPorCategoria = marcasEstructuradas.reduce((acc, marca) => {
+    acc[marca.categoria] = (acc[marca.categoria] || 0) + 1;
+    return acc;
+  }, {});
+  const categoriaBorrador = borradorMarca
+    ? MAPA_CATEGORIAS[borradorMarca.categoria] || CATEGORIAS_AVERIA[0]
+    : null;
+  const totalAverias = marcasEstructuradas.length;
+
+  const actualizarCampoVehiculo = (campo) => (e) => {
+    setVehiculo((prev) => ({ ...prev, [campo]: e.target.value }));
+    setJsonExportado(null);
+  };
+
   return (
-    <div className="mecano-shell py-3 py-md-4">
+    <div className="mecano-shell">
       <style>{ESTILOS_COMPONENTE}</style>
 
-      <div className="container-xxl px-2 px-sm-3 px-md-4">
-        {/* Encabezado principal */}
-        <header className="mecano-surface p-3 mb-3">
-          <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-            <div>
-              <div className="d-flex align-items-center gap-2 flex-wrap">
-                <span className="badge text-bg-dark text-uppercase fw-semibold px-2 py-1">
-                  Mecano
-                </span>
-                <h1 className="h5 mb-0 fw-bold text-dark">
-                  Hoja de inspección visual de averías
-                </h1>
-                <span
-                  className={`badge ${
-                    soloLectura
-                      ? 'text-bg-secondary'
-                      : 'bg-primary-subtle text-primary-emphasis border border-primary-subtle'
-                  }`}
-                >
-                  {soloLectura ? 'Solo lectura' : 'Modo recepción'}
-                </span>
-              </div>
-              <p className="text-secondary small mb-0 mt-1">
-                Toque y mantenga sobre el plano para marcar la extensión de la avería. Mantenga 0.5 s sobre una marca para eliminarla.
-              </p>
+      {/* Barra superior con acciones globales */}
+      <header className="mecano-topbar">
+        <div className="container-xxl px-3 px-md-4">
+          <div className="mecano-topbar-inner">
+            <div className="mecano-marca">
+              <span className="mecano-logo">
+                <span className="mecano-logo-mark" aria-hidden="true" />
+                Mecano
+              </span>
+              <h1 className="mecano-titulo">Recepción de vehículo</h1>
+              <span className={`mecano-modo ${soloLectura ? 'is-lectura' : ''}`}>
+                {soloLectura ? 'Solo lectura' : 'Editando'}
+              </span>
             </div>
 
-            <div className="d-flex flex-wrap align-items-center gap-2">
+            <div className="mecano-acciones">
               <button
                 type="button"
-                className={`btn btn-sm d-inline-flex align-items-center gap-2 ${
-                  soloLectura ? 'btn-dark' : 'btn-outline-secondary'
-                }`}
+                className={`mecano-btn mecano-btn-fantasma ${soloLectura ? 'is-on' : ''}`}
                 onClick={alternarSoloLectura}
                 aria-pressed={soloLectura}
               >
                 <IconoCandado abierto={!soloLectura} />
-                <span>{soloLectura ? 'Habilitar edición' : 'Vista solo lectura'}</span>
+                <span>{soloLectura ? 'Desbloquear' : 'Bloquear'}</span>
               </button>
 
               {!soloLectura && marcas.length > 0 && (
                 confirmarLimpiarTodo ? (
-                  <div className="d-inline-flex align-items-center gap-1">
+                  <>
                     <button
                       type="button"
-                      className="btn btn-sm btn-danger"
+                      className="mecano-btn mecano-btn-peligro"
                       onClick={limpiarTodasLasMarcas}
                     >
-                      Confirmar limpieza
+                      Borrar {marcas.length} marca{marcas.length === 1 ? '' : 's'}
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-secondary"
+                      className="mecano-btn mecano-btn-fantasma"
                       onClick={() => setConfirmarLimpiarTodo(false)}
                     >
                       Cancelar
                     </button>
-                  </div>
+                  </>
                 ) : (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+                    className="mecano-btn mecano-btn-peligro-oscuro"
                     onClick={() => setConfirmarLimpiarTodo(true)}
                   >
                     <IconoBasura />
-                    <span>Limpiar todo</span>
+                    <span>Limpiar</span>
                   </button>
                 )
               )}
 
               <button
                 type="button"
-                className="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 fw-semibold"
+                className="mecano-btn mecano-btn-senal"
                 onClick={handleGuardarInspeccion}
               >
                 <IconoGuardar />
-                <span>Guardar / Exportar JSON</span>
+                <span>Guardar inspección</span>
               </button>
             </div>
           </div>
+        </div>
+      </header>
 
-          {/* Datos compactos de recepcion incluyendo kilometraje */}
-          <div className="row g-2 mt-2 pt-2 border-top">
-            <div className="col-6 col-md-2">
-              <label htmlFor="mecano-orden" className="form-label small text-secondary mb-1">
-                Orden de servicio
-              </label>
-              <input
-                id="mecano-orden"
-                type="text"
-                className="form-control form-control-sm mecano-mono"
-                placeholder="OS-1042"
-                value={vehiculo.ordenServicio}
-                readOnly={soloLectura}
-                onChange={(e) => {
-                  setVehiculo((prev) => ({ ...prev, ordenServicio: e.target.value }));
-                  setJsonExportado(null);
-                }}
-              />
-            </div>
-
-            <div className="col-6 col-md-2">
-              <label htmlFor="mecano-placas" className="form-label small text-secondary mb-1">
-                Placas / VIN
-              </label>
-              <input
-                id="mecano-placas"
-                type="text"
-                className="form-control form-control-sm mecano-mono text-uppercase"
-                placeholder="ABC-123-D"
-                value={vehiculo.placas}
-                readOnly={soloLectura}
-                onChange={(e) => {
-                  setVehiculo((prev) => ({ ...prev, placas: e.target.value }));
-                  setJsonExportado(null);
-                }}
-              />
-            </div>
-
-            <div className="col-6 col-md-3">
-              <label htmlFor="mecano-unidad" className="form-label small text-secondary mb-1">
-                Marca / Modelo / Año
-              </label>
-              <input
-                id="mecano-unidad"
-                type="text"
-                className="form-control form-control-sm"
-                placeholder="Ej. Corolla 2022"
-                value={vehiculo.vehiculo}
-                readOnly={soloLectura}
-                onChange={(e) => {
-                  setVehiculo((prev) => ({ ...prev, vehiculo: e.target.value }));
-                  setJsonExportado(null);
-                }}
-              />
-            </div>
-
-            <div className="col-6 col-md-2">
-              <label htmlFor="mecano-kilometraje" className="form-label small text-secondary mb-1">
-                Kilometraje
-              </label>
-              <div className="input-group input-group-sm">
-                <input
-                  id="mecano-kilometraje"
-                  type="text"
-                  inputMode="numeric"
-                  className="form-control mecano-mono"
-                  placeholder="84520"
-                  value={kilometraje}
-                  readOnly={soloLectura}
-                  onChange={(e) => {
-                    const soloDigitos = e.target.value.replace(/[^0-9]/g, '');
-                    setKilometraje(soloDigitos);
-                    setJsonExportado(null);
-                  }}
-                />
-                <span className="input-group-text mecano-mono">km</span>
-              </div>
-            </div>
-
-            <div className="col-12 col-md-3">
-              <label htmlFor="mecano-asesor" className="form-label small text-secondary mb-1">
-                Inspector / Asesor
-              </label>
-              <input
-                id="mecano-asesor"
-                type="text"
-                className="form-control form-control-sm"
-                placeholder="Nombre del técnico"
-                value={vehiculo.asesor}
-                readOnly={soloLectura}
-                onChange={(e) => {
-                  setVehiculo((prev) => ({ ...prev, asesor: e.target.value }));
-                  setJsonExportado(null);
-                }}
-              />
-            </div>
-          </div>
-        </header>
-
-        {avisoGuardado && (
-          <div className="alert alert-success py-2 px-3 small d-flex align-items-center justify-content-between mb-3" role="status">
-            <span>
-              Inspección exportada correctamente ({marcasEstructuradas.length} avería{marcasEstructuradas.length === 1 ? '' : 's'}).
-            </span>
-            <button
-              type="button"
-              className="btn-close btn-sm"
-              aria-label="Cerrar aviso"
-              onClick={() => setAvisoGuardado(false)}
+      <main className="container-xxl px-2 px-sm-3 px-md-4 py-3 py-md-4">
+        {/* Ficha de recepcion */}
+        <section className="mecano-ficha mb-3" aria-label="Datos de recepción">
+          <div className="mecano-celda">
+            <label htmlFor="mecano-orden">Orden de servicio</label>
+            <input
+              id="mecano-orden"
+              type="text"
+              placeholder="OS-1042"
+              value={vehiculo.ordenServicio}
+              readOnly={soloLectura}
+              onChange={actualizarCampoVehiculo('ordenServicio')}
             />
           </div>
-        )}
 
-        {/* Cuerpo principal responsivo */}
+          <div className="mecano-celda">
+            <label htmlFor="mecano-placas">Placa o VIN</label>
+            <input
+              id="mecano-placas"
+              type="text"
+              className="mecano-mayus"
+              placeholder="ABC-123"
+              value={vehiculo.placas}
+              readOnly={soloLectura}
+              onChange={actualizarCampoVehiculo('placas')}
+            />
+          </div>
+
+          <div className="mecano-celda">
+            <label htmlFor="mecano-unidad">Marca, modelo y año</label>
+            <input
+              id="mecano-unidad"
+              type="text"
+              placeholder="Toyota Corolla 2022"
+              value={vehiculo.vehiculo}
+              readOnly={soloLectura}
+              onChange={actualizarCampoVehiculo('vehiculo')}
+            />
+          </div>
+
+          <div className="mecano-celda">
+            <label htmlFor="mecano-kilometraje">Kilometraje</label>
+            <div className="mecano-celda-km">
+              <input
+                id="mecano-kilometraje"
+                type="text"
+                inputMode="numeric"
+                placeholder="84520"
+                value={kilometraje}
+                readOnly={soloLectura}
+                onChange={(e) => {
+                  const soloDigitos = e.target.value.replace(/[^0-9]/g, '');
+                  setKilometraje(soloDigitos);
+                  setJsonExportado(null);
+                }}
+              />
+              <span>km</span>
+            </div>
+          </div>
+
+          <div className="mecano-celda mecano-celda-ancha">
+            <label htmlFor="mecano-asesor">Inspector o asesor</label>
+            <input
+              id="mecano-asesor"
+              type="text"
+              placeholder="Nombre de quien recibe"
+              value={vehiculo.asesor}
+              readOnly={soloLectura}
+              onChange={actualizarCampoVehiculo('asesor')}
+            />
+          </div>
+        </section>
+
         <div className="row g-3 align-items-start">
-          {/* Columna del diagrama */}
+          {/* Columna del plano */}
           <div className="col-12 col-lg-7">
-            <section className="mecano-surface p-3">
-              {/* Selector de carroceria (9 modelos) */}
-              <div className="mb-3 pb-3 border-bottom">
-                <div className="d-flex align-items-center justify-content-between mb-2">
-                  <span className="small fw-semibold text-uppercase text-secondary">
-                    Tipo de carrocería
-                  </span>
-                  <span className="small fw-semibold text-dark">
-                    {MAPA_MODELOS[tipoVehiculo]?.etiqueta}
-                  </span>
+            <section className="mecano-panel">
+              <div className="mecano-herramientas">
+                <div className="d-flex align-items-baseline justify-content-between gap-2 mb-2">
+                  <h2 className="mecano-h2">Marcar avería</h2>
+                  <p className="mecano-sub d-none d-sm-block">Mantenga presionado para ampliar la marca</p>
                 </div>
-                <div className="d-flex flex-wrap gap-1" role="group" aria-label="Modelos de vehículo">
-                  {MODELOS_VEHICULO.map((modelo) => {
-                    const activo = tipoVehiculo === modelo.id;
+
+                <div className="mecano-paleta" role="group" aria-label="Tipo de avería">
+                  {CATEGORIAS_AVERIA.map((cat) => {
+                    const activa = categoriaActiva === cat.id;
+                    const cuenta = conteoPorCategoria[cat.id] || 0;
                     return (
                       <button
-                        key={modelo.id}
+                        key={cat.id}
                         type="button"
                         disabled={soloLectura}
-                        aria-pressed={activo}
-                        className={`mecano-model-btn ${activo ? 'is-active' : ''}`}
-                        onClick={() => {
-                          setTipoVehiculo(modelo.id);
-                          setJsonExportado(null);
-                        }}
+                        aria-pressed={activa}
+                        className={`mecano-tool ${activa ? 'is-active' : ''}`}
+                        onClick={() => setCategoriaActiva(cat.id)}
+                        title={cat.descripcion}
                       >
-                        {modelo.etiqueta}
+                        <span className="mecano-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
+                          {cat.codigo}
+                        </span>
+                        <span className="mecano-tool-texto">
+                          <span className="mecano-tool-nombre">{cat.etiqueta}</span>
+                          <span className="mecano-tool-cuenta">
+                            {cuenta === 0 ? 'Sin marcas' : `${cuenta} marcada${cuenta === 1 ? '' : 's'}`}
+                          </span>
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-              </div>
 
-              {/* Selector de tipo de averia */}
-              <div className="mb-3">
-                <div className="d-flex align-items-center justify-content-between mb-2">
-                  <span className="small fw-semibold text-uppercase text-secondary">
-                    Tipo de avería activo
-                  </span>
-                  <span className="small text-secondary">
-                    {soloLectura
-                      ? 'Edición deshabilitada'
-                      : categoriaSeleccionadaObj.descripcion}
-                  </span>
-                </div>
+                <p className="mecano-ayuda">
+                  {soloLectura ? (
+                    'La hoja está bloqueada. Desbloquéela para agregar o borrar marcas.'
+                  ) : (
+                    <>
+                      <strong>{categoriaSeleccionadaObj.etiqueta}:</strong> {categoriaSeleccionadaObj.descripcion.toLowerCase()}. Para borrar una marca, manténgala presionada medio segundo.
+                    </>
+                  )}
+                </p>
 
-                <div className="row g-2" role="group" aria-label="Categorías de avería">
-                  {CATEGORIAS_AVERIA.map((cat) => {
-                    const activa = categoriaActiva === cat.id;
-                    return (
-                      <div key={cat.id} className="col-6 col-sm-4 col-md">
+                <div className="d-flex align-items-start gap-2 mt-3">
+                  <span className="mecano-sub flex-shrink-0 pt-2" id="mecano-carroceria-etiqueta">
+                    Carrocería
+                  </span>
+                  <div className="mecano-carrocerias" role="group" aria-labelledby="mecano-carroceria-etiqueta">
+                    {MODELOS_VEHICULO.map((modelo) => {
+                      const activo = tipoVehiculo === modelo.id;
+                      return (
                         <button
+                          key={modelo.id}
                           type="button"
                           disabled={soloLectura}
-                          aria-pressed={activa}
-                          className={`mecano-cat-btn w-100 px-2 py-2 d-flex align-items-center justify-content-center gap-2 small ${
-                            activa ? 'is-active' : ''
+                          aria-pressed={activo}
+                          className={`mecano-carroceria ${activo ? 'is-active' : ''}`}
+                          onClick={() => {
+                            setTipoVehiculo(modelo.id);
+                            setJsonExportado(null);
+                          }}
+                        >
+                          {modelo.etiqueta}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Lamina tecnica: plano + cajetin */}
+              <div className="mecano-lamina">
+                <div
+                  ref={diagramaRef}
+                  className={`mecano-canvas-wrapper ${soloLectura ? 'is-readonly' : ''}`}
+                  onPointerDown={handleDiagramPointerDown}
+                  onPointerUp={finalizarMarcaDiagrama}
+                  onPointerCancel={cancelarMarcaDiagrama}
+                  onLostPointerCapture={cancelarMarcaDiagrama}
+                  onContextMenu={(e) => e.preventDefault()}
+                  aria-label="Plano interactivo del vehículo para marcar averías"
+                >
+                  <PlanoVehiculoSVG modeloId={tipoVehiculo} />
+
+                  {borradorMarca && categoriaBorrador && (
+                    <div className="mecano-hud-pill">
+                      <i style={{ backgroundColor: categoriaBorrador.color }} aria-hidden="true" />
+                      <span>
+                        {categoriaBorrador.etiqueta}, extensión{' '}
+                        <span className="mecano-num">{borradorMarca.tamano.toFixed(1)}%</span>
+                      </span>
+                    </div>
+                  )}
+
+                  {soloLectura && (
+                    <div className="mecano-hud-pill">Hoja bloqueada</div>
+                  )}
+
+                  {borradorMarca && categoriaBorrador && (
+                    <div
+                      className="mecano-marker-draft"
+                      style={{
+                        left: `${borradorMarca.x}%`,
+                        top: `${borradorMarca.y}%`,
+                        width: `${borradorMarca.tamano}%`,
+                        backgroundColor: categoriaBorrador.fondo,
+                        borderColor: categoriaBorrador.borde,
+                      }}
+                    >
+                      <span className="mecano-marker-num">{marcas.length + 1}</span>
+                    </div>
+                  )}
+
+                  {marcasEstructuradas.map((marca) => {
+                    const cat = MAPA_CATEGORIAS[marca.categoria] || CATEGORIAS_AVERIA[0];
+                    const esSeleccionada = marcaSeleccionadaId === marca.id;
+                    const estaEnPulsacion = marcaEnPulsacionId === marca.id;
+                    const mostrarEliminar = !soloLectura && marcaParaEliminarId === marca.id;
+
+                    const popoverAbajo = marca.y < 18;
+                    const estiloPopover =
+                      marca.x < 22
+                        ? { left: `${Math.max(2, marca.x)}%`, transform: 'translateX(0)' }
+                        : marca.x > 78
+                        ? { right: `${Math.max(2, 100 - marca.x)}%`, transform: 'translateX(0)' }
+                        : { left: `${marca.x}%`, transform: 'translateX(-50%)' };
+
+                    return (
+                      <div key={marca.id}>
+                        <button
+                          type="button"
+                          className={`mecano-marker ${esSeleccionada ? 'is-selected' : ''} ${
+                            estaEnPulsacion ? 'is-holding-delete' : ''
                           }`}
                           style={{
-                            color: activa ? cat.color : undefined,
-                            borderColor: activa ? cat.borde : undefined,
+                            left: `${marca.x}%`,
+                            top: `${marca.y}%`,
+                            width: `${marca.tamano}%`,
+                            backgroundColor: cat.fondo,
+                            borderColor: cat.borde,
                           }}
-                          onClick={() => setCategoriaActiva(cat.id)}
+                          onPointerDown={(e) => handleMarkerPointerDown(e, marca.id)}
+                          onPointerMove={(e) => handleMarkerPointerMove(e, marca.id)}
+                          onPointerUp={(e) => handleMarkerPointerUp(e, marca.id)}
+                          onPointerCancel={handleMarkerPointerCancel}
+                          onContextMenu={(e) => e.preventDefault()}
+                          onKeyDown={(e) => {
+                            if (!soloLectura && (e.key === 'Delete' || e.key === 'Backspace')) {
+                              e.preventDefault();
+                              setMarcaParaEliminarId(marca.id);
+                            }
+                          }}
+                          aria-label={`Avería ${marca.numero}: ${cat.etiqueta} en vista ${marca.vista}, tamaño ${marca.tamano}%`}
                         >
-                          <span
-                            className="rounded-circle flex-shrink-0"
-                            style={{
-                              width: '11px',
-                              height: '11px',
-                              backgroundColor: cat.color,
-                              display: 'inline-block',
-                            }}
-                            aria-hidden="true"
-                          />
-                          <span className="text-truncate">{cat.etiqueta}</span>
+                          <span className="mecano-marker-num">{marca.numero}</span>
                         </button>
+
+                        {mostrarEliminar && (
+                          <div
+                            className="mecano-delete-popover"
+                            style={{
+                              top: popoverAbajo ? `calc(${marca.y}% + 22px)` : undefined,
+                              bottom: !popoverAbajo ? `calc(${100 - marca.y}% + 22px)` : undefined,
+                              ...estiloPopover,
+                            }}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onPointerUp={(e) => e.stopPropagation()}
+                            onContextMenu={(e) => e.preventDefault()}
+                          >
+                            <span className="px-1 small fw-semibold">Marca {marca.numero}</span>
+                            <button
+                              type="button"
+                              className="mecano-btn mecano-btn-peligro"
+                              onClick={() => eliminarMarca(marca.id)}
+                            >
+                              Borrar
+                            </button>
+                            <button
+                              type="button"
+                              className="mecano-btn mecano-btn-fantasma"
+                              onClick={() => setMarcaParaEliminarId(null)}
+                            >
+                              Cancelar
+                            </button>
+                          </div>
+                        )}
                       </div>
                     );
                   })}
                 </div>
-              </div>
 
-              {/* Contenedor interactivo del plano SVG */}
-              <div
-                ref={diagramaRef}
-                className={`mecano-canvas-wrapper ${soloLectura ? 'is-readonly' : ''}`}
-                onPointerDown={handleDiagramPointerDown}
-                onPointerUp={finalizarMarcaDiagrama}
-                onPointerCancel={cancelarMarcaDiagrama}
-                onLostPointerCapture={cancelarMarcaDiagrama}
-                onContextMenu={(e) => e.preventDefault()}
-                aria-label="Plano interactivo del vehículo para marcar averías"
-              >
-                <PlanoVehiculoSVG modeloId={tipoVehiculo} />
-
-                {/* Indicador HUD superior durante pulsacion sostenida */}
-                {borradorMarca && (
-                  <div className="mecano-hud-pill mecano-mono">
-                    {(MAPA_CATEGORIAS[borradorMarca.categoria] || CATEGORIAS_AVERIA[0]).etiqueta} | Extensión: {borradorMarca.tamano.toFixed(1)}%
+                <div className="mecano-cajetin">
+                  <div>
+                    <span>Orden</span>
+                    <strong>{vehiculo.ordenServicio || 'Sin asignar'}</strong>
                   </div>
-                )}
-
-                {soloLectura && (
-                  <div className="mecano-hud-pill">
-                    Vista previa en solo lectura
+                  <div>
+                    <span>Carrocería</span>
+                    <strong>{MAPA_MODELOS[tipoVehiculo]?.etiqueta}</strong>
                   </div>
-                )}
-
-                {/* Borrador activo mientras el usuario mantiene presionado */}
-                {borradorMarca && (
-                  <div
-                    className="mecano-marker-draft"
-                    style={{
-                      left: `${borradorMarca.x}%`,
-                      top: `${borradorMarca.y}%`,
-                      width: `${borradorMarca.tamano}%`,
-                      backgroundColor: (MAPA_CATEGORIAS[borradorMarca.categoria] || CATEGORIAS_AVERIA[0]).fondo,
-                      borderColor: (MAPA_CATEGORIAS[borradorMarca.categoria] || CATEGORIAS_AVERIA[0]).borde,
-                    }}
-                  >
-                    <span className="mecano-marker-num">
-                      {marcas.length + 1}
-                    </span>
+                  <div>
+                    <span>Averías</span>
+                    <strong>{totalAverias}</strong>
                   </div>
-                )}
-
-                {/* Marcadores fijados */}
-                {marcasEstructuradas.map((marca) => {
-                  const cat = MAPA_CATEGORIAS[marca.categoria] || CATEGORIAS_AVERIA[0];
-                  const esSeleccionada = marcaSeleccionadaId === marca.id;
-                  const estaEnPulsacion = marcaEnPulsacionId === marca.id;
-                  const mostrarEliminar = !soloLectura && marcaParaEliminarId === marca.id;
-
-                  const popoverAbajo = marca.y < 18;
-                  const estiloPopover =
-                    marca.x < 22
-                      ? {
-                          left: `${Math.max(2, marca.x)}%`,
-                          transform: 'translateX(0)',
-                        }
-                      : marca.x > 78
-                      ? {
-                          right: `${Math.max(2, 100 - marca.x)}%`,
-                          transform: 'translateX(0)',
-                        }
-                      : {
-                          left: `${marca.x}%`,
-                          transform: 'translateX(-50%)',
-                        };
-
-                  return (
-                    <div key={marca.id}>
-                      <button
-                        type="button"
-                        className={`mecano-marker ${esSeleccionada ? 'is-selected' : ''} ${
-                          estaEnPulsacion ? 'is-holding-delete' : ''
-                        }`}
-                        style={{
-                          left: `${marca.x}%`,
-                          top: `${marca.y}%`,
-                          width: `${marca.tamano}%`,
-                          backgroundColor: cat.fondo,
-                          borderColor: cat.borde,
-                        }}
-                        onPointerDown={(e) => handleMarkerPointerDown(e, marca.id)}
-                        onPointerMove={(e) => handleMarkerPointerMove(e, marca.id)}
-                        onPointerUp={(e) => handleMarkerPointerUp(e, marca.id)}
-                        onPointerCancel={handleMarkerPointerCancel}
-                        onContextMenu={(e) => e.preventDefault()}
-                        onKeyDown={(e) => {
-                          if (!soloLectura && (e.key === 'Delete' || e.key === 'Backspace')) {
-                            e.preventDefault();
-                            setMarcaParaEliminarId(marca.id);
-                          }
-                        }}
-                        aria-label={`Avería ${marca.numero}: ${cat.etiqueta} en vista ${marca.vista}, tamaño ${marca.tamano}%`}
-                      >
-                        <span className="mecano-marker-num">{marca.numero}</span>
-                      </button>
-
-                      {mostrarEliminar && (
-                        <div
-                          className="mecano-delete-popover"
-                          style={{
-                            top: popoverAbajo ? `calc(${marca.y}% + 20px)` : undefined,
-                            bottom: !popoverAbajo ? `calc(${100 - marca.y}% + 20px)` : undefined,
-                            ...estiloPopover,
-                          }}
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onPointerUp={(e) => e.stopPropagation()}
-                          onContextMenu={(e) => e.preventDefault()}
-                        >
-                          <span className="small fw-semibold text-dark px-1">
-                            Marca #{marca.numero}
-                          </span>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm py-1 px-2"
-                            onClick={() => eliminarMarca(marca.id)}
-                          >
-                            Eliminar
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-outline-secondary btn-sm py-1 px-2"
-                            onClick={() => setMarcaParaEliminarId(null)}
-                          >
-                            Cerrar
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 text-secondary small">
-                <span>
-                  Escala proporcional al diagrama ({TAMANO_MINIMO}% min - {TAMANO_MAXIMO}% max)
-                </span>
-                <span className="mecano-mono">
-                  Total marcadas: {marcasEstructuradas.length}
-                </span>
+                  <div>
+                    <span>Tamaño de marca</span>
+                    <strong>
+                      {TAMANO_MINIMO}% a {TAMANO_MAXIMO}%
+                    </strong>
+                  </div>
+                </div>
               </div>
             </section>
           </div>
 
-          {/* Columna derecha: Medidor de gasolina, lista sincronizada y JSON */}
+          {/* Columna derecha */}
           <div className="col-12 col-lg-5 d-flex flex-column gap-3">
-            {/* Apartado de medidor de gasolina */}
-            <section className="mecano-surface p-3">
-              <div className="d-flex align-items-center justify-content-between mb-2">
-                <h2 className="h6 mb-0 fw-bold text-dark">
-                  Medidor de gasolina
-                </h2>
-                <span
-                  className={`badge mecano-mono ${
-                    combustible <= 15
-                      ? 'bg-danger-subtle text-danger-emphasis border border-danger-subtle'
-                      : 'text-bg-light border text-dark'
-                  }`}
-                >
-                  {combustible}% ({etiquetaCombustible})
-                </span>
+            {/* Combustible */}
+            <section className="mecano-panel">
+              <div className="mecano-panel-cab">
+                <h2 className="mecano-h2">Combustible</h2>
+                {combustible <= 15 && <span className="mecano-reserva">En reserva</span>}
               </div>
 
-              <div className="d-flex flex-column flex-sm-row align-items-center gap-3">
-                <div className="flex-shrink-0">
-                  <MedidorGasolinaSVG porcentaje={combustible} />
-                </div>
+              <div className="mecano-combustible">
+                <MedidorGasolinaSVG porcentaje={combustible} />
 
-                <div className="w-100">
-                  <div className="d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Niveles rápidos de combustible">
+                <div>
+                  <div className="mecano-combustible-lectura">
+                    {combustible}%<small>{etiquetaCombustible}</small>
+                  </div>
+
+                  <div className="mecano-niveles" role="group" aria-label="Niveles rápidos de combustible">
                     {NIVELES_COMBUSTIBLE_RAPIDOS.map((nivel) => {
                       const activo = combustible === nivel.porcentaje;
                       return (
@@ -2119,7 +2882,7 @@ export default function HojaInspeccion({
                           type="button"
                           disabled={soloLectura}
                           aria-pressed={activo}
-                          className={`mecano-fuel-btn mecano-mono px-2 ${activo ? 'is-active' : ''}`}
+                          className={`mecano-nivel ${activo ? 'is-active' : ''}`}
                           onClick={() => {
                             setCombustible(nivel.porcentaje);
                             setJsonExportado(null);
@@ -2131,54 +2894,58 @@ export default function HojaInspeccion({
                     })}
                   </div>
 
-                  <div>
-                    <label htmlFor="mecano-combustible-rango" className="visually-hidden">
-                      Ajuste fino de nivel de gasolina
-                    </label>
-                    <input
-                      id="mecano-combustible-rango"
-                      type="range"
-                      className="form-range"
-                      min="0"
-                      max="100"
-                      step="5"
-                      disabled={soloLectura}
-                      value={combustible}
-                      onChange={(e) => {
-                        setCombustible(Number(e.target.value));
-                        setJsonExportado(null);
-                      }}
-                    />
-                  </div>
+                  <label htmlFor="mecano-combustible-rango" className="visually-hidden">
+                    Ajuste fino de nivel de gasolina
+                  </label>
+                  <input
+                    id="mecano-combustible-rango"
+                    type="range"
+                    className="mecano-range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    disabled={soloLectura}
+                    value={combustible}
+                    onChange={(e) => {
+                      setCombustible(Number(e.target.value));
+                      setJsonExportado(null);
+                    }}
+                  />
                 </div>
               </div>
             </section>
 
             {/* Lista sincronizada de averias */}
-            <section className="mecano-surface p-3">
-              <div className="d-flex align-items-center justify-content-between mb-2">
-                <h2 className="h6 mb-0 fw-bold text-dark">
-                  Averías registradas
-                </h2>
-                <span className="badge text-bg-light border text-dark mecano-mono">
-                  {marcasEstructuradas.length}
+            <section className="mecano-panel">
+              <div className="mecano-panel-cab">
+                <h2 className="mecano-h2">Averías registradas</h2>
+                <span className="mecano-contador" aria-label={`${totalAverias} averías`}>
+                  {totalAverias}
                 </span>
               </div>
 
-              {marcasEstructuradas.length === 0 ? (
-                <div className="border rounded-3 bg-light p-4 text-center text-secondary small">
-                  {soloLectura
-                    ? 'No hay averías registradas en esta inspección.'
-                    : 'Sin marcas registradas. Seleccione un tipo de avería y mantenga presionado sobre el vehículo para agregar la primera.'}
+              {totalAverias === 0 ? (
+                <div className="mecano-vacio">
+                  {soloLectura ? (
+                    <>
+                      <strong>Sin averías</strong>
+                      Esta inspección no tiene daños registrados.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Vehículo sin marcas</strong>
+                      Elija el tipo de avería y mantenga presionado sobre el plano donde está el daño.
+                    </>
+                  )}
                 </div>
               ) : (
-                <div className="d-flex flex-column gap-2" style={{ maxHeight: '360px', overflowY: 'auto' }}>
+                <ul className="mecano-lista">
                   {marcasEstructuradas.map((marca) => {
                     const cat = MAPA_CATEGORIAS[marca.categoria] || CATEGORIAS_AVERIA[0];
                     const esSeleccionada = marcaSeleccionadaId === marca.id;
 
                     return (
-                      <div
+                      <li
                         key={marca.id}
                         ref={(el) => {
                           if (el) {
@@ -2187,115 +2954,93 @@ export default function HojaInspeccion({
                             listaRefs.current.delete(marca.id);
                           }
                         }}
-                        className={`mecano-defect-item p-2 p-sm-3 ${
-                          esSeleccionada ? 'is-selected' : ''
-                        }`}
+                        className={`mecano-defect-item ${esSeleccionada ? 'is-selected' : ''}`}
+                        style={{ borderLeftColor: cat.color }}
                         onClick={() => setMarcaSeleccionadaId(marca.id)}
                       >
-                        <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
-                          <div className="d-flex align-items-center gap-2 flex-wrap">
-                            <span
-                              className="badge rounded-pill mecano-mono"
-                              style={{
-                                backgroundColor: cat.color,
-                                color: '#ffffff',
-                              }}
-                            >
-                              #{marca.numero}
-                            </span>
-                            <span className="fw-semibold small text-dark">
-                              {cat.etiqueta}
-                            </span>
-                            <span className="badge text-bg-light border text-secondary fw-normal">
-                              {marca.vista}
-                            </span>
-                          </div>
-
-                          <div className="d-flex align-items-center gap-2">
-                            <span className="small text-secondary mecano-mono">
-                              {marca.tamano}%
-                            </span>
-                            {!soloLectura && (
-                              <button
-                                type="button"
-                                className="btn btn-outline-danger btn-sm py-1 px-2 d-inline-flex align-items-center gap-1"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  eliminarMarca(marca.id);
-                                }}
-                                aria-label={`Eliminar avería ${marca.numero}`}
-                              >
-                                <IconoBasura />
-                                <span className="d-none d-sm-inline">Eliminar</span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="d-flex align-items-center justify-content-between mb-2">
-                          <span className="text-secondary mecano-mono" style={{ fontSize: '0.73rem' }}>
-                            Coordenadas: X {marca.x}% | Y {marca.y}%
+                        <div className="mecano-defect-fila">
+                          <span className="mecano-defect-num">{marca.numero}</span>
+                          <span className="mecano-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
+                            {cat.codigo}
                           </span>
+                          <div className="mecano-defect-info">
+                            <strong>{cat.etiqueta}</strong>
+                            <span title={`Coordenadas X ${marca.x}%, Y ${marca.y}%`}>
+                              {marca.vista}, extensión {marca.tamano}%
+                            </span>
+                          </div>
+                          {!soloLectura && (
+                            <button
+                              type="button"
+                              className="mecano-btn mecano-btn-icono"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                eliminarMarca(marca.id);
+                              }}
+                              aria-label={`Eliminar avería ${marca.numero}`}
+                              title="Borrar"
+                            >
+                              <IconoBasura />
+                            </button>
+                          )}
                         </div>
 
                         {soloLectura ? (
-                          <p className="small mb-0 text-dark bg-light border rounded px-2 py-1">
-                            {marca.observacion || 'Sin observaciones registradas.'}
+                          <p className={`mecano-defect-obs-lectura ${marca.observacion ? '' : 'is-vacia'}`}>
+                            {marca.observacion || 'Sin observaciones.'}
                           </p>
                         ) : (
-                          <div>
-                            <label
-                              htmlFor={`obs-${marca.id}`}
-                              className="visually-hidden"
-                            >
+                          <>
+                            <label htmlFor={`obs-${marca.id}`} className="visually-hidden">
                               Observaciones de avería {marca.numero}
                             </label>
                             <input
                               id={`obs-${marca.id}`}
                               type="text"
-                              className="form-control form-control-sm"
-                              placeholder="Ubicación exacta, pieza o detalle de daño"
+                              className="mecano-defect-obs"
+                              placeholder="Pieza y detalle del daño"
                               value={marca.observacion}
                               onFocus={() => setMarcaSeleccionadaId(marca.id)}
-                              onChange={(e) =>
-                                actualizarObservacion(marca.id, e.target.value)
-                              }
+                              onChange={(e) => actualizarObservacion(marca.id, e.target.value)}
                             />
-                          </div>
+                          </>
                         )}
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               )}
             </section>
 
-            {/* Vista previa de salida JSON */}
-            <section className="mecano-surface p-3">
-              <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            {/* Datos exportados */}
+            <details className="mecano-panel mecano-json">
+              <summary>
                 <div>
-                  <h2 className="h6 mb-0 fw-bold text-dark">
-                    Estructura de datos (JSON)
-                  </h2>
-                  <span className="small text-secondary">
+                  <h2 className="mecano-h2">Datos JSON</h2>
+                  <p className="mecano-sub">
                     {jsonExportado !== null
-                      ? 'Salida emitida por Guardar / Exportar'
-                      : 'Vista previa en tiempo real'}
-                  </span>
+                      ? 'Última inspección guardada'
+                      : 'Vista previa, se actualiza al editar'}
+                  </p>
                 </div>
+                <IconoChevron />
+              </summary>
 
-                <div className="d-flex align-items-center gap-1">
-                  <div className="btn-group btn-group-sm" role="group" aria-label="Formato de vista JSON">
+              <div className="mecano-json-cuerpo">
+                <div className="mecano-json-controles">
+                  <div className="mecano-segmento" role="group" aria-label="Contenido del JSON">
                     <button
                       type="button"
-                      className={`btn ${vistaJson === 'completo' ? 'btn-dark' : 'btn-outline-secondary'}`}
+                      className={vistaJson === 'completo' ? 'is-on' : ''}
+                      aria-pressed={vistaJson === 'completo'}
                       onClick={() => setVistaJson('completo')}
                     >
                       Completo
                     </button>
                     <button
                       type="button"
-                      className={`btn ${vistaJson === 'marcas' ? 'btn-dark' : 'btn-outline-secondary'}`}
+                      className={vistaJson === 'marcas' ? 'is-on' : ''}
+                      aria-pressed={vistaJson === 'marcas'}
                       onClick={() => setVistaJson('marcas')}
                     >
                       Solo marcas
@@ -2304,22 +3049,31 @@ export default function HojaInspeccion({
 
                   <button
                     type="button"
-                    className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1"
+                    className={`mecano-btn mecano-btn-claro ${estadoCopiado ? 'is-on' : ''}`}
                     onClick={handleCopiarJson}
                   >
                     <IconoCopiar />
                     <span>{estadoCopiado ? 'Copiado' : 'Copiar'}</span>
                   </button>
                 </div>
-              </div>
 
-              <pre className="mecano-json-pre mecano-mono">
-                {jsonPreviewTexto}
-              </pre>
-            </section>
+                <pre className="mecano-json-pre">{jsonPreviewTexto}</pre>
+              </div>
+            </details>
           </div>
         </div>
-      </div>
+      </main>
+
+      {avisoGuardado && (
+        <div className="mecano-toast" role="status">
+          <span>
+            Inspección guardada con {totalAverias} avería{totalAverias === 1 ? '' : 's'}.
+          </span>
+          <button type="button" aria-label="Cerrar aviso" onClick={() => setAvisoGuardado(false)}>
+            <IconoCerrar />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

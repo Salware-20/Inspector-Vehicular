@@ -377,6 +377,7 @@ Registro cronológico de hitos del repositorio y de la documentación. Las horas
 | 2026-11-29 19:54 | Commit inicial | `2e5df3c` | "Commit Inicial del proyecto". Se crean 20 archivos dentro de la carpeta `hoja_de_inspección/`: proyecto Vite + React + TypeScript, dependencias, configuración, assets y `HojaInspeccion.jsx` con la hoja de inspección completa. |
 | 2026-11-29 20:02 | Corrección de estructura | `5944a73` | "Segundo Commit para corrección". Se mueven los 20 archivos desde `hoja_de_inspección/` a la raíz del repositorio (renombrados R100, sin cambios de contenido). |
 | 2026-11-29 | Documentación técnica y bitácora | Pendiente de commit | Se reemplaza el README genérico de la plantilla Vite por este documento: arquitectura, stack, modelo de datos, reglas de negocio, integraciones, deuda técnica y registro histórico. No se modifica código de la aplicación. |
+| 2026-11-30 | Rediseño de interfaz | Pendiente de commit | Nueva capa visual: barra superior con acciones, ficha de recepción en celdas, paleta de averías con códigos y conteo, lámina técnica con cajetín, medidor de combustible con arco de nivel, lista con color por categoría, JSON plegable y aviso flotante. Fuentes Barlow y Barlow Condensed empaquetadas con `@fontsource`. Sin cambios en estado, handlers, geometría, modelo de datos, payload ni `onGuardar`. |
 
 ### Estado del árbol de trabajo al documentar
 
