@@ -1,4 +1,4 @@
-# Mecano — Inspector Vehicular
+# Inspector Vehicular
 
 **Documentación técnica y bitácora del proyecto**
 
