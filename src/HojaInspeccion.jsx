@@ -436,7 +436,7 @@ const TINTA = '#15202b';
  * ficha con celdas, lamina tecnica con cajetin y un unico acento de senalizacion.
  */
 const ESTILOS_COMPONENTE = `
-  .mecano-shell {
+  .nf-shell {
     --m-fondo: #e6eaed;
     --m-papel: #ffffff;
     --m-papel-2: #f5f7f9;
@@ -464,19 +464,19 @@ const ESTILOS_COMPONENTE = `
     font-variant-numeric: tabular-nums;
   }
 
-  .mecano-shell :focus-visible {
+  .nf-shell :focus-visible {
     outline: 3px solid var(--m-tinta);
     outline-offset: 2px;
   }
 
-  .mecano-num {
+  .nf-num {
     font-family: var(--m-display);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
   }
 
   /* ---------- Barra superior ---------- */
-  .mecano-topbar {
+  .nf-topbar {
     background-color: var(--m-tinta);
     color: #e9eef2;
     position: sticky;
@@ -485,7 +485,7 @@ const ESTILOS_COMPONENTE = `
     border-bottom: 3px solid var(--m-senal);
   }
 
-  .mecano-topbar-inner {
+  .nf-topbar-inner {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -493,7 +493,7 @@ const ESTILOS_COMPONENTE = `
     flex-wrap: wrap;
   }
 
-  .mecano-marca {
+  .nf-marca {
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -501,19 +501,20 @@ const ESTILOS_COMPONENTE = `
     min-width: 0;
   }
 
-  .mecano-logo {
+  .nf-logo {
     font-family: var(--m-display);
     font-weight: 800;
     font-size: 1.55rem;
     line-height: 1;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
     color: #ffffff;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
   }
 
-  .mecano-logo-mark {
+  .nf-logo-mark {
     width: 22px;
     height: 22px;
     background:
@@ -522,7 +523,7 @@ const ESTILOS_COMPONENTE = `
     box-shadow: inset 0 0 0 2px var(--m-senal);
   }
 
-  .mecano-titulo {
+  .nf-titulo {
     font-family: var(--m-display);
     font-weight: 500;
     font-size: 1.15rem;
@@ -533,7 +534,7 @@ const ESTILOS_COMPONENTE = `
     text-overflow: ellipsis;
   }
 
-  .mecano-modo {
+  .nf-modo {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -546,7 +547,7 @@ const ESTILOS_COMPONENTE = `
     white-space: nowrap;
   }
 
-  .mecano-modo::before {
+  .nf-modo::before {
     content: '';
     width: 7px;
     height: 7px;
@@ -554,18 +555,18 @@ const ESTILOS_COMPONENTE = `
     background-color: #4ade80;
   }
 
-  .mecano-modo.is-lectura::before {
+  .nf-modo.is-lectura::before {
     background-color: #9aa8b4;
   }
 
-  .mecano-acciones {
+  .nf-acciones {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     flex-wrap: wrap;
   }
 
-  .mecano-btn {
+  .nf-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -584,62 +585,62 @@ const ESTILOS_COMPONENTE = `
     white-space: nowrap;
   }
 
-  .mecano-btn:disabled {
+  .nf-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
-  .mecano-btn-fantasma {
+  .nf-btn-fantasma {
     background-color: transparent;
     border-color: rgba(255, 255, 255, 0.22);
     color: #e9eef2;
   }
 
-  .mecano-btn-fantasma:hover {
+  .nf-btn-fantasma:hover {
     border-color: rgba(255, 255, 255, 0.5);
     background-color: rgba(255, 255, 255, 0.06);
   }
 
-  .mecano-btn-fantasma.is-on {
+  .nf-btn-fantasma.is-on {
     background-color: #e9eef2;
     color: var(--m-tinta);
     border-color: #e9eef2;
   }
 
-  .mecano-btn-peligro-oscuro {
+  .nf-btn-peligro-oscuro {
     background-color: transparent;
     border-color: rgba(252, 165, 165, 0.45);
     color: #fecaca;
   }
 
-  .mecano-btn-peligro-oscuro:hover {
+  .nf-btn-peligro-oscuro:hover {
     background-color: rgba(248, 113, 113, 0.12);
   }
 
-  .mecano-btn-peligro {
+  .nf-btn-peligro {
     background-color: var(--m-peligro);
     color: #ffffff;
   }
 
-  .mecano-btn-peligro:hover {
+  .nf-btn-peligro:hover {
     background-color: #912018;
   }
 
-  .mecano-btn-senal {
+  .nf-btn-senal {
     background-color: var(--m-senal);
     color: var(--m-senal-tinta);
     font-weight: 700;
   }
 
-  .mecano-btn-senal:hover {
+  .nf-btn-senal:hover {
     background-color: #ffd45c;
   }
 
-  .mecano-shell .mecano-topbar :focus-visible {
+  .nf-shell .nf-topbar :focus-visible {
     outline-color: var(--m-senal);
   }
 
-  .mecano-btn-claro {
+  .nf-btn-claro {
     background-color: var(--m-papel);
     border-color: var(--m-linea);
     color: var(--m-tinta-2);
@@ -648,17 +649,17 @@ const ESTILOS_COMPONENTE = `
     font-size: 0.82rem;
   }
 
-  .mecano-btn-claro:hover:not(:disabled) {
+  .nf-btn-claro:hover:not(:disabled) {
     border-color: var(--m-acero);
   }
 
-  .mecano-btn-claro.is-on {
+  .nf-btn-claro.is-on {
     background-color: var(--m-tinta);
     border-color: var(--m-tinta);
     color: #ffffff;
   }
 
-  .mecano-btn-icono {
+  .nf-btn-icono {
     min-height: 34px;
     min-width: 34px;
     padding: 0 0.5rem;
@@ -667,14 +668,14 @@ const ESTILOS_COMPONENTE = `
     color: var(--m-acero);
   }
 
-  .mecano-btn-icono:hover:not(:disabled) {
+  .nf-btn-icono:hover:not(:disabled) {
     color: var(--m-peligro);
     border-color: #f1a7a0;
     background-color: #fff5f4;
   }
 
   /* ---------- Ficha de recepcion ---------- */
-  .mecano-ficha {
+  .nf-ficha {
     background-color: var(--m-papel);
     border: 1px solid var(--m-linea);
     border-radius: var(--m-r-md);
@@ -683,7 +684,7 @@ const ESTILOS_COMPONENTE = `
     overflow: hidden;
   }
 
-  .mecano-celda {
+  .nf-celda {
     display: flex;
     flex-direction: column;
     padding: 0.5rem 0.85rem 0.55rem;
@@ -692,23 +693,23 @@ const ESTILOS_COMPONENTE = `
     transition: background-color 0.15s ease;
   }
 
-  .mecano-celda:last-child {
+  .nf-celda:last-child {
     border-right: 0;
   }
 
-  .mecano-celda:focus-within {
+  .nf-celda:focus-within {
     background-color: #fffbea;
     box-shadow: inset 0 -3px 0 var(--m-senal);
   }
 
-  .mecano-celda label {
+  .nf-celda label {
     font-size: 0.76rem;
     font-weight: 500;
     color: var(--m-acero);
     margin: 0 0 0.1rem;
   }
 
-  .mecano-celda input {
+  .nf-celda input {
     border: 0;
     background: transparent;
     padding: 0;
@@ -721,55 +722,55 @@ const ESTILOS_COMPONENTE = `
     outline: none;
   }
 
-  .mecano-celda input::placeholder {
+  .nf-celda input::placeholder {
     color: #aab6c0;
     font-weight: 500;
   }
 
-  .mecano-celda input[readonly] {
+  .nf-celda input[readonly] {
     color: var(--m-tinta-2);
   }
 
-  .mecano-celda-km {
+  .nf-celda-km {
     display: flex;
     align-items: baseline;
     gap: 0.3rem;
   }
 
-  .mecano-celda-km span {
+  .nf-celda-km span {
     font-family: var(--m-display);
     color: var(--m-acero);
     font-size: 0.95rem;
   }
 
-  .mecano-mayus {
+  .nf-mayus {
     text-transform: uppercase;
   }
 
   @media (max-width: 991.98px) {
-    .mecano-ficha {
+    .nf-ficha {
       grid-template-columns: repeat(2, 1fr);
     }
-    .mecano-celda {
+    .nf-celda {
       border-bottom: 1px solid var(--m-linea-suave);
     }
-    .mecano-celda:nth-child(2n) {
+    .nf-celda:nth-child(2n) {
       border-right: 0;
     }
-    .mecano-celda-ancha {
+    .nf-celda-ancha {
       grid-column: 1 / -1;
       border-bottom: 0;
     }
   }
 
   /* ---------- Paneles ---------- */
-  .mecano-panel {
+  .nf-panel {
     background-color: var(--m-papel);
     border: 1px solid var(--m-linea);
     border-radius: var(--m-r-lg);
   }
 
-  .mecano-panel-cab {
+  .nf-panel-cab {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -777,7 +778,7 @@ const ESTILOS_COMPONENTE = `
     padding: 0.85rem 1rem 0.6rem;
   }
 
-  .mecano-h2 {
+  .nf-h2 {
     font-family: var(--m-display);
     font-size: 1.3rem;
     font-weight: 700;
@@ -786,25 +787,25 @@ const ESTILOS_COMPONENTE = `
     color: var(--m-tinta);
   }
 
-  .mecano-sub {
+  .nf-sub {
     font-size: 0.82rem;
     color: var(--m-acero);
     margin: 0;
   }
 
   /* ---------- Herramientas ---------- */
-  .mecano-herramientas {
+  .nf-herramientas {
     padding: 0.9rem 1rem 1rem;
     border-bottom: 1px solid var(--m-linea-suave);
   }
 
-  .mecano-paleta {
+  .nf-paleta {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.4rem;
   }
 
-  .mecano-tool {
+  .nf-tool {
     position: relative;
     display: flex;
     align-items: center;
@@ -821,22 +822,22 @@ const ESTILOS_COMPONENTE = `
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  .mecano-tool:hover:not(:disabled) {
+  .nf-tool:hover:not(:disabled) {
     border-color: var(--m-acero);
   }
 
-  .mecano-tool:disabled {
+  .nf-tool:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
 
-  .mecano-tool.is-active {
+  .nf-tool.is-active {
     background-color: var(--m-tinta);
     border-color: var(--m-tinta);
     color: #ffffff;
   }
 
-  .mecano-tool.is-active::after {
+  .nf-tool.is-active::after {
     content: '';
     position: absolute;
     left: 10px;
@@ -847,7 +848,7 @@ const ESTILOS_COMPONENTE = `
     background-color: var(--m-senal);
   }
 
-  .mecano-tecla {
+  .nf-tecla {
     flex-shrink: 0;
     min-width: 30px;
     height: 30px;
@@ -863,14 +864,14 @@ const ESTILOS_COMPONENTE = `
     box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
   }
 
-  .mecano-tool-texto {
+  .nf-tool-texto {
     display: flex;
     flex-direction: column;
     min-width: 0;
     line-height: 1.15;
   }
 
-  .mecano-tool-nombre {
+  .nf-tool-nombre {
     font-weight: 600;
     font-size: 0.9rem;
     white-space: nowrap;
@@ -878,30 +879,30 @@ const ESTILOS_COMPONENTE = `
     text-overflow: ellipsis;
   }
 
-  .mecano-tool-cuenta {
+  .nf-tool-cuenta {
     font-size: 0.75rem;
     opacity: 0.7;
   }
 
-  .mecano-ayuda {
+  .nf-ayuda {
     margin: 0.55rem 0 0;
     font-size: 0.84rem;
     color: var(--m-acero);
     min-height: 1.2em;
   }
 
-  .mecano-ayuda strong {
+  .nf-ayuda strong {
     color: var(--m-tinta-2);
     font-weight: 600;
   }
 
-  .mecano-carrocerias {
+  .nf-carrocerias {
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
   }
 
-  .mecano-carroceria {
+  .nf-carroceria {
     flex-shrink: 0;
     min-height: 34px;
     padding: 0 0.75rem;
@@ -915,16 +916,16 @@ const ESTILOS_COMPONENTE = `
     touch-action: manipulation;
   }
 
-  .mecano-carroceria:hover:not(:disabled) {
+  .nf-carroceria:hover:not(:disabled) {
     border-color: var(--m-acero);
   }
 
-  .mecano-carroceria:disabled {
+  .nf-carroceria:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
 
-  .mecano-carroceria.is-active {
+  .nf-carroceria.is-active {
     background-color: var(--m-tinta);
     border-color: var(--m-tinta);
     color: #ffffff;
@@ -932,19 +933,19 @@ const ESTILOS_COMPONENTE = `
   }
 
   @media (max-width: 767.98px) {
-    .mecano-paleta {
+    .nf-paleta {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 420px) {
-    .mecano-paleta {
+    .nf-paleta {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   /* ---------- Lamina tecnica ---------- */
-  .mecano-lamina {
+  .nf-lamina {
     margin: 1rem;
     border: 2px solid var(--m-tinta);
     border-radius: var(--m-r-sm);
@@ -952,7 +953,7 @@ const ESTILOS_COMPONENTE = `
     overflow: hidden;
   }
 
-  .mecano-canvas-wrapper {
+  .nf-canvas-wrapper {
     position: relative;
     width: 100%;
     aspect-ratio: 880 / 860;
@@ -971,11 +972,11 @@ const ESTILOS_COMPONENTE = `
     cursor: crosshair;
   }
 
-  .mecano-canvas-wrapper.is-readonly {
+  .nf-canvas-wrapper.is-readonly {
     cursor: default;
   }
 
-  .mecano-svg {
+  .nf-svg {
     display: block;
     width: 100%;
     height: 100%;
@@ -983,38 +984,38 @@ const ESTILOS_COMPONENTE = `
     user-select: none;
   }
 
-  .mecano-svg .mecano-svg-titulo {
+  .nf-svg .nf-svg-titulo {
     font-family: var(--m-display);
   }
 
-  .mecano-svg .mecano-svg-ref {
+  .nf-svg .nf-svg-ref {
     font-family: var(--m-texto);
   }
 
-  .mecano-cajetin {
+  .nf-cajetin {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
     border-top: 2px solid var(--m-tinta);
     font-size: 0.78rem;
   }
 
-  .mecano-cajetin > div {
+  .nf-cajetin > div {
     padding: 0.35rem 0.65rem 0.4rem;
     border-right: 1px solid var(--m-tinta);
     min-width: 0;
   }
 
-  .mecano-cajetin > div:last-child {
+  .nf-cajetin > div:last-child {
     border-right: 0;
   }
 
-  .mecano-cajetin span {
+  .nf-cajetin span {
     display: block;
     color: var(--m-acero);
     line-height: 1.2;
   }
 
-  .mecano-cajetin strong {
+  .nf-cajetin strong {
     display: block;
     font-family: var(--m-display);
     font-size: 1.05rem;
@@ -1027,22 +1028,22 @@ const ESTILOS_COMPONENTE = `
   }
 
   @media (max-width: 575.98px) {
-    .mecano-lamina {
+    .nf-lamina {
       margin: 0.6rem;
     }
-    .mecano-cajetin {
+    .nf-cajetin {
       grid-template-columns: 1fr 1fr;
     }
-    .mecano-cajetin > div:nth-child(2) {
+    .nf-cajetin > div:nth-child(2) {
       border-right: 0;
     }
-    .mecano-cajetin > div:nth-child(-n + 2) {
+    .nf-cajetin > div:nth-child(-n + 2) {
       border-bottom: 1px solid var(--m-tinta);
     }
   }
 
   /* ---------- Marcadores ---------- */
-  .mecano-marker {
+  .nf-marker {
     position: absolute;
     transform: translate(-50%, -50%);
     aspect-ratio: 1 / 1;
@@ -1063,28 +1064,28 @@ const ESTILOS_COMPONENTE = `
     cursor: pointer;
   }
 
-  .mecano-marker::after {
+  .nf-marker::after {
     content: '';
     position: absolute;
     inset: -6px;
     border-radius: 9999px;
   }
 
-  .mecano-marker.is-selected {
+  .nf-marker.is-selected {
     z-index: 4;
     box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px var(--m-senal), 0 0 0 6px var(--m-tinta);
   }
 
-  .mecano-marker.is-holding-delete {
-    animation: mecano-hold-pulse 0.5s linear forwards;
+  .nf-marker.is-holding-delete {
+    animation: nf-hold-pulse 0.5s linear forwards;
   }
 
-  @keyframes mecano-hold-pulse {
+  @keyframes nf-hold-pulse {
     0% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.4); }
     100% { box-shadow: 0 0 0 9px rgba(180, 35, 24, 0.12); }
   }
 
-  .mecano-marker-draft {
+  .nf-marker-draft {
     position: absolute;
     transform: translate(-50%, -50%);
     aspect-ratio: 1 / 1;
@@ -1099,7 +1100,7 @@ const ESTILOS_COMPONENTE = `
     z-index: 5;
   }
 
-  .mecano-marker-num {
+  .nf-marker-num {
     font-family: var(--m-display);
     font-size: 0.78rem;
     font-weight: 700;
@@ -1116,7 +1117,7 @@ const ESTILOS_COMPONENTE = `
     pointer-events: none;
   }
 
-  .mecano-delete-popover {
+  .nf-delete-popover {
     position: absolute;
     z-index: 15;
     background-color: var(--m-tinta);
@@ -1130,13 +1131,13 @@ const ESTILOS_COMPONENTE = `
     white-space: nowrap;
   }
 
-  .mecano-delete-popover .mecano-btn {
+  .nf-delete-popover .nf-btn {
     min-height: 32px;
     padding: 0 0.65rem;
     font-size: 0.82rem;
   }
 
-  .mecano-hud-pill {
+  .nf-hud-pill {
     position: absolute;
     top: 0.6rem;
     left: 50%;
@@ -1155,7 +1156,7 @@ const ESTILOS_COMPONENTE = `
     gap: 0.45rem;
   }
 
-  .mecano-hud-pill i {
+  .nf-hud-pill i {
     width: 9px;
     height: 9px;
     border-radius: 50%;
@@ -1163,7 +1164,7 @@ const ESTILOS_COMPONENTE = `
   }
 
   /* ---------- Combustible ---------- */
-  .mecano-combustible {
+  .nf-combustible {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1rem;
@@ -1171,7 +1172,7 @@ const ESTILOS_COMPONENTE = `
     padding: 0.2rem 1rem 1rem;
   }
 
-  .mecano-combustible-lectura {
+  .nf-combustible-lectura {
     font-family: var(--m-display);
     font-size: 2.4rem;
     font-weight: 700;
@@ -1179,14 +1180,14 @@ const ESTILOS_COMPONENTE = `
     color: var(--m-tinta);
   }
 
-  .mecano-combustible-lectura small {
+  .nf-combustible-lectura small {
     font-size: 1rem;
     font-weight: 500;
     color: var(--m-acero);
     margin-left: 0.3rem;
   }
 
-  .mecano-reserva {
+  .nf-reserva {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -1198,14 +1199,14 @@ const ESTILOS_COMPONENTE = `
     padding: 0.15rem 0.55rem;
   }
 
-  .mecano-niveles {
+  .nf-niveles {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 0.3rem;
     margin: 0.6rem 0 0.35rem;
   }
 
-  .mecano-nivel {
+  .nf-nivel {
     min-height: 34px;
     border: 1px solid var(--m-linea);
     border-radius: var(--m-r-sm);
@@ -1218,38 +1219,38 @@ const ESTILOS_COMPONENTE = `
     touch-action: manipulation;
   }
 
-  .mecano-nivel:hover:not(:disabled) {
+  .nf-nivel:hover:not(:disabled) {
     border-color: var(--m-acero);
   }
 
-  .mecano-nivel:disabled {
+  .nf-nivel:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
 
-  .mecano-nivel.is-active {
+  .nf-nivel.is-active {
     background-color: var(--m-tinta);
     border-color: var(--m-tinta);
     color: #ffffff;
   }
 
-  .mecano-range {
+  .nf-range {
     width: 100%;
     accent-color: var(--m-tinta);
   }
 
   @media (max-width: 420px) {
-    .mecano-combustible {
+    .nf-combustible {
       grid-template-columns: 1fr;
       justify-items: center;
     }
-    .mecano-combustible > div:last-child {
+    .nf-combustible > div:last-child {
       width: 100%;
     }
   }
 
   /* ---------- Lista de averias ---------- */
-  .mecano-lista {
+  .nf-lista {
     list-style: none;
     margin: 0;
     padding: 0 1rem 1rem;
@@ -1260,7 +1261,7 @@ const ESTILOS_COMPONENTE = `
     overflow-y: auto;
   }
 
-  .mecano-defect-item {
+  .nf-defect-item {
     position: relative;
     border: 1px solid var(--m-linea-suave);
     border-left-width: 4px;
@@ -1271,20 +1272,20 @@ const ESTILOS_COMPONENTE = `
     cursor: pointer;
   }
 
-  .mecano-defect-item.is-selected {
+  .nf-defect-item.is-selected {
     background-color: #fffbea;
     border-top-color: var(--m-senal);
     border-right-color: var(--m-senal);
     border-bottom-color: var(--m-senal);
   }
 
-  .mecano-defect-fila {
+  .nf-defect-fila {
     display: flex;
     align-items: center;
     gap: 0.55rem;
   }
 
-  .mecano-defect-num {
+  .nf-defect-num {
     font-family: var(--m-display);
     font-size: 1.5rem;
     font-weight: 700;
@@ -1293,24 +1294,24 @@ const ESTILOS_COMPONENTE = `
     color: var(--m-tinta);
   }
 
-  .mecano-defect-info {
+  .nf-defect-info {
     flex: 1;
     min-width: 0;
     line-height: 1.2;
   }
 
-  .mecano-defect-info strong {
+  .nf-defect-info strong {
     font-weight: 600;
     font-size: 0.95rem;
   }
 
-  .mecano-defect-info span {
+  .nf-defect-info span {
     display: block;
     font-size: 0.8rem;
     color: var(--m-acero);
   }
 
-  .mecano-defect-obs {
+  .nf-defect-obs {
     margin-top: 0.5rem;
     width: 100%;
     border: 1px solid var(--m-linea);
@@ -1322,24 +1323,24 @@ const ESTILOS_COMPONENTE = `
     background-color: var(--m-papel);
   }
 
-  .mecano-defect-obs:focus {
+  .nf-defect-obs:focus {
     border-color: var(--m-tinta);
     outline: none;
     box-shadow: 0 0 0 3px rgba(255, 199, 44, 0.45);
   }
 
-  .mecano-defect-obs-lectura {
+  .nf-defect-obs-lectura {
     margin: 0.45rem 0 0;
     font-size: 0.88rem;
     color: var(--m-tinta-2);
   }
 
-  .mecano-defect-obs-lectura.is-vacia {
+  .nf-defect-obs-lectura.is-vacia {
     color: var(--m-acero);
     font-style: italic;
   }
 
-  .mecano-vacio {
+  .nf-vacio {
     margin: 0 1rem 1rem;
     border: 1.5px dashed var(--m-linea);
     border-radius: var(--m-r-md);
@@ -1349,7 +1350,7 @@ const ESTILOS_COMPONENTE = `
     font-size: 0.9rem;
   }
 
-  .mecano-vacio strong {
+  .nf-vacio strong {
     display: block;
     font-family: var(--m-display);
     font-size: 1.15rem;
@@ -1357,7 +1358,7 @@ const ESTILOS_COMPONENTE = `
     margin-bottom: 0.2rem;
   }
 
-  .mecano-contador {
+  .nf-contador {
     font-family: var(--m-display);
     font-weight: 700;
     font-size: 1rem;
@@ -1373,7 +1374,7 @@ const ESTILOS_COMPONENTE = `
   }
 
   /* ---------- JSON ---------- */
-  .mecano-json > summary {
+  .nf-json > summary {
     list-style: none;
     cursor: pointer;
     padding: 0.85rem 1rem;
@@ -1383,25 +1384,25 @@ const ESTILOS_COMPONENTE = `
     gap: 0.75rem;
   }
 
-  .mecano-json > summary::-webkit-details-marker {
+  .nf-json > summary::-webkit-details-marker {
     display: none;
   }
 
-  .mecano-json-chevron {
+  .nf-json-chevron {
     transition: transform 0.2s ease;
     color: var(--m-acero);
     flex-shrink: 0;
   }
 
-  .mecano-json[open] .mecano-json-chevron {
+  .nf-json[open] .nf-json-chevron {
     transform: rotate(180deg);
   }
 
-  .mecano-json-cuerpo {
+  .nf-json-cuerpo {
     padding: 0 1rem 1rem;
   }
 
-  .mecano-json-controles {
+  .nf-json-controles {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1410,7 +1411,7 @@ const ESTILOS_COMPONENTE = `
     flex-wrap: wrap;
   }
 
-  .mecano-segmento {
+  .nf-segmento {
     display: inline-flex;
     border: 1px solid var(--m-linea);
     border-radius: var(--m-r-md);
@@ -1418,7 +1419,7 @@ const ESTILOS_COMPONENTE = `
     background-color: var(--m-papel-2);
   }
 
-  .mecano-segmento button {
+  .nf-segmento button {
     border: 0;
     background: transparent;
     min-height: 30px;
@@ -1430,13 +1431,13 @@ const ESTILOS_COMPONENTE = `
     cursor: pointer;
   }
 
-  .mecano-segmento button.is-on {
+  .nf-segmento button.is-on {
     background-color: var(--m-papel);
     color: var(--m-tinta);
     box-shadow: 0 1px 2px rgba(21, 32, 43, 0.15);
   }
 
-  .mecano-json-pre {
+  .nf-json-pre {
     background-color: var(--m-tinta);
     color: #d9e2e9;
     border-radius: var(--m-r-md);
@@ -1450,7 +1451,7 @@ const ESTILOS_COMPONENTE = `
   }
 
   /* ---------- Aviso ---------- */
-  .mecano-toast {
+  .nf-toast {
     position: fixed;
     left: 50%;
     bottom: 1.25rem;
@@ -1466,11 +1467,11 @@ const ESTILOS_COMPONENTE = `
     border-left: 4px solid #4ade80;
     box-shadow: 0 16px 36px -12px rgba(21, 32, 43, 0.6);
     font-size: 0.92rem;
-    animation: mecano-toast-in 0.22s ease-out;
+    animation: nf-toast-in 0.22s ease-out;
     max-width: calc(100vw - 2rem);
   }
 
-  .mecano-toast button {
+  .nf-toast button {
     border: 0;
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
@@ -1483,27 +1484,27 @@ const ESTILOS_COMPONENTE = `
     justify-content: center;
   }
 
-  @keyframes mecano-toast-in {
+  @keyframes nf-toast-in {
     from { opacity: 0; transform: translate(-50%, 10px); }
     to { opacity: 1; transform: translate(-50%, 0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mecano-shell *,
-    .mecano-toast {
+    .nf-shell *,
+    .nf-toast {
       animation: none !important;
       transition: none !important;
     }
   }
 
   @media (max-width: 575.98px) {
-    .mecano-titulo {
+    .nf-titulo {
       display: none;
     }
-    .mecano-acciones {
+    .nf-acciones {
       width: 100%;
     }
-    .mecano-acciones .mecano-btn-senal {
+    .nf-acciones .nf-btn-senal {
       margin-left: auto;
     }
   }
@@ -1555,7 +1556,7 @@ function IconoCopiar() {
 
 function IconoChevron() {
   return (
-    <svg className="mecano-json-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="nf-json-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="6 9 12 15 18 9" />
     </svg>
   );
@@ -1786,7 +1787,7 @@ function PlanoVehiculoSVG({ modeloId }) {
 
   return (
     <svg
-      className="mecano-svg"
+      className="nf-svg"
       viewBox="0 0 880 860"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
@@ -1802,7 +1803,7 @@ function PlanoVehiculoSVG({ modeloId }) {
           VISTA FRONTAL (Cuadrante superior izquierdo)
          ============================================================ */}
       <g>
-        <text x="220" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+        <text x="220" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="nf-svg-titulo" letterSpacing="0.3">
           Frontal
         </text>
         {/* Llantas */}
@@ -1876,7 +1877,7 @@ function PlanoVehiculoSVG({ modeloId }) {
           VISTA TRASERA (Cuadrante superior derecho)
          ============================================================ */}
       <g>
-        <text x="660" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+        <text x="660" y="22" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="nf-svg-titulo" letterSpacing="0.3">
           Trasera
         </text>
         {/* Llantas */}
@@ -1948,13 +1949,13 @@ function PlanoVehiculoSVG({ modeloId }) {
           VISTA SUPERIOR (Techo, cofre, cajuela / batea / cabina)
          ============================================================ */}
       <g>
-        <text x="440" y="244" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+        <text x="440" y="244" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="nf-svg-titulo" letterSpacing="0.3">
           Superior
         </text>
-        <text x="86" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+        <text x="86" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="nf-svg-ref">
           Frente
         </text>
-        <text x="794" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+        <text x="794" y="346" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="nf-svg-ref">
           Atrás
         </text>
 
@@ -2048,10 +2049,10 @@ function PlanoVehiculoSVG({ modeloId }) {
           LATERAL IZQUIERDA - PILOTO (Frente a la izquierda)
          ============================================================ */}
       <g>
-        <text x="440" y="472" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+        <text x="440" y="472" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="nf-svg-titulo" letterSpacing="0.3">
           Lateral izquierda (piloto)
         </text>
-        <text x="84" y="576" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+        <text x="84" y="576" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="nf-svg-ref">
           Frente
         </text>
         <g transform="translate(0, 460)">
@@ -2063,10 +2064,10 @@ function PlanoVehiculoSVG({ modeloId }) {
           LATERAL DERECHA - COPILOTO (Frente a la derecha)
          ============================================================ */}
       <g>
-        <text x="440" y="674" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="mecano-svg-titulo" letterSpacing="0.3">
+        <text x="440" y="674" textAnchor="middle" fill="#3d4b58" fontSize="15" fontWeight="600" className="nf-svg-titulo" letterSpacing="0.3">
           Lateral derecha (copiloto)
         </text>
-        <text x="796" y="778" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="mecano-svg-ref">
+        <text x="796" y="778" textAnchor="middle" fill="#5b6b7a" fontSize="12" fontWeight="500" className="nf-svg-ref">
           Frente
         </text>
         <g transform="translate(880, 662) scale(-1, 1)">
@@ -2078,7 +2079,7 @@ function PlanoVehiculoSVG({ modeloId }) {
 }
 
 /**
- * Componente principal de hoja de inspeccion visual de averias vehiculares para Mecano.
+ * Componente principal de hoja de inspeccion visual de averias vehiculares para Novus Fortis.
  *
  * @param {object} props
  * @param {Array} [props.initialMarcas] Marcas precargadas para edicion o consulta.
@@ -2202,7 +2203,7 @@ export default function HojaInspeccion({
   const resumenActual = useMemo(() => {
     const kmNumerico = kilometraje.trim() === '' ? null : Number(kilometraje);
     return {
-      sistema: 'Mecano',
+      sistema: 'Novus Fortis',
       tipoVehiculo,
       tipoVehiculoEtiqueta: MAPA_MODELOS[tipoVehiculo]?.etiqueta || 'Sedán',
       kilometraje: Number.isFinite(kmNumerico) ? kmNumerico : kilometraje.trim() || null,
@@ -2491,28 +2492,28 @@ export default function HojaInspeccion({
   };
 
   return (
-    <div className="mecano-shell">
+    <div className="nf-shell">
       <style>{ESTILOS_COMPONENTE}</style>
 
       {/* Barra superior con acciones globales */}
-      <header className="mecano-topbar">
+      <header className="nf-topbar">
         <div className="container-xxl px-3 px-md-4">
-          <div className="mecano-topbar-inner">
-            <div className="mecano-marca">
-              <span className="mecano-logo">
-                <span className="mecano-logo-mark" aria-hidden="true" />
-                Mecano
+          <div className="nf-topbar-inner">
+            <div className="nf-marca">
+              <span className="nf-logo">
+                <span className="nf-logo-mark" aria-hidden="true" />
+                NOVUS FORTIS
               </span>
-              <h1 className="mecano-titulo">Recepción de vehículo</h1>
-              <span className={`mecano-modo ${soloLectura ? 'is-lectura' : ''}`}>
+              <h1 className="nf-titulo">Recepción de vehículo</h1>
+              <span className={`nf-modo ${soloLectura ? 'is-lectura' : ''}`}>
                 {soloLectura ? 'Solo lectura' : 'Editando'}
               </span>
             </div>
 
-            <div className="mecano-acciones">
+            <div className="nf-acciones">
               <button
                 type="button"
-                className={`mecano-btn mecano-btn-fantasma ${soloLectura ? 'is-on' : ''}`}
+                className={`nf-btn nf-btn-fantasma ${soloLectura ? 'is-on' : ''}`}
                 onClick={alternarSoloLectura}
                 aria-pressed={soloLectura}
               >
@@ -2525,14 +2526,14 @@ export default function HojaInspeccion({
                   <>
                     <button
                       type="button"
-                      className="mecano-btn mecano-btn-peligro"
+                      className="nf-btn nf-btn-peligro"
                       onClick={limpiarTodasLasMarcas}
                     >
                       Borrar {marcas.length} marca{marcas.length === 1 ? '' : 's'}
                     </button>
                     <button
                       type="button"
-                      className="mecano-btn mecano-btn-fantasma"
+                      className="nf-btn nf-btn-fantasma"
                       onClick={() => setConfirmarLimpiarTodo(false)}
                     >
                       Cancelar
@@ -2541,7 +2542,7 @@ export default function HojaInspeccion({
                 ) : (
                   <button
                     type="button"
-                    className="mecano-btn mecano-btn-peligro-oscuro"
+                    className="nf-btn nf-btn-peligro-oscuro"
                     onClick={() => setConfirmarLimpiarTodo(true)}
                   >
                     <IconoBasura />
@@ -2552,7 +2553,7 @@ export default function HojaInspeccion({
 
               <button
                 type="button"
-                className="mecano-btn mecano-btn-senal"
+                className="nf-btn nf-btn-senal"
                 onClick={handleGuardarInspeccion}
               >
                 <IconoGuardar />
@@ -2565,11 +2566,11 @@ export default function HojaInspeccion({
 
       <main className="container-xxl px-2 px-sm-3 px-md-4 py-3 py-md-4">
         {/* Ficha de recepcion */}
-        <section className="mecano-ficha mb-3" aria-label="Datos de recepción">
-          <div className="mecano-celda">
-            <label htmlFor="mecano-orden">Orden de servicio</label>
+        <section className="nf-ficha mb-3" aria-label="Datos de recepción">
+          <div className="nf-celda">
+            <label htmlFor="nf-orden">Orden de servicio</label>
             <input
-              id="mecano-orden"
+              id="nf-orden"
               type="text"
               placeholder="OS-1042"
               value={vehiculo.ordenServicio}
@@ -2578,12 +2579,12 @@ export default function HojaInspeccion({
             />
           </div>
 
-          <div className="mecano-celda">
-            <label htmlFor="mecano-placas">Placa o VIN</label>
+          <div className="nf-celda">
+            <label htmlFor="nf-placas">Placa o VIN</label>
             <input
-              id="mecano-placas"
+              id="nf-placas"
               type="text"
-              className="mecano-mayus"
+              className="nf-mayus"
               placeholder="ABC-123"
               value={vehiculo.placas}
               readOnly={soloLectura}
@@ -2591,10 +2592,10 @@ export default function HojaInspeccion({
             />
           </div>
 
-          <div className="mecano-celda">
-            <label htmlFor="mecano-unidad">Marca, modelo y año</label>
+          <div className="nf-celda">
+            <label htmlFor="nf-unidad">Marca, modelo y año</label>
             <input
-              id="mecano-unidad"
+              id="nf-unidad"
               type="text"
               placeholder="Toyota Corolla 2022"
               value={vehiculo.vehiculo}
@@ -2603,11 +2604,11 @@ export default function HojaInspeccion({
             />
           </div>
 
-          <div className="mecano-celda">
-            <label htmlFor="mecano-kilometraje">Kilometraje</label>
-            <div className="mecano-celda-km">
+          <div className="nf-celda">
+            <label htmlFor="nf-kilometraje">Kilometraje</label>
+            <div className="nf-celda-km">
               <input
-                id="mecano-kilometraje"
+                id="nf-kilometraje"
                 type="text"
                 inputMode="numeric"
                 placeholder="84520"
@@ -2623,10 +2624,10 @@ export default function HojaInspeccion({
             </div>
           </div>
 
-          <div className="mecano-celda mecano-celda-ancha">
-            <label htmlFor="mecano-asesor">Inspector o asesor</label>
+          <div className="nf-celda nf-celda-ancha">
+            <label htmlFor="nf-asesor">Inspector o asesor</label>
             <input
-              id="mecano-asesor"
+              id="nf-asesor"
               type="text"
               placeholder="Nombre de quien recibe"
               value={vehiculo.asesor}
@@ -2639,14 +2640,14 @@ export default function HojaInspeccion({
         <div className="row g-3 align-items-start">
           {/* Columna del plano */}
           <div className="col-12 col-lg-7">
-            <section className="mecano-panel">
-              <div className="mecano-herramientas">
+            <section className="nf-panel">
+              <div className="nf-herramientas">
                 <div className="d-flex align-items-baseline justify-content-between gap-2 mb-2">
-                  <h2 className="mecano-h2">Marcar avería</h2>
-                  <p className="mecano-sub d-none d-sm-block">Mantenga presionado para ampliar la marca</p>
+                  <h2 className="nf-h2">Marcar avería</h2>
+                  <p className="nf-sub d-none d-sm-block">Mantenga presionado para ampliar la marca</p>
                 </div>
 
-                <div className="mecano-paleta" role="group" aria-label="Tipo de avería">
+                <div className="nf-paleta" role="group" aria-label="Tipo de avería">
                   {CATEGORIAS_AVERIA.map((cat) => {
                     const activa = categoriaActiva === cat.id;
                     const cuenta = conteoPorCategoria[cat.id] || 0;
@@ -2656,16 +2657,16 @@ export default function HojaInspeccion({
                         type="button"
                         disabled={soloLectura}
                         aria-pressed={activa}
-                        className={`mecano-tool ${activa ? 'is-active' : ''}`}
+                        className={`nf-tool ${activa ? 'is-active' : ''}`}
                         onClick={() => setCategoriaActiva(cat.id)}
                         title={cat.descripcion}
                       >
-                        <span className="mecano-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
+                        <span className="nf-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
                           {cat.codigo}
                         </span>
-                        <span className="mecano-tool-texto">
-                          <span className="mecano-tool-nombre">{cat.etiqueta}</span>
-                          <span className="mecano-tool-cuenta">
+                        <span className="nf-tool-texto">
+                          <span className="nf-tool-nombre">{cat.etiqueta}</span>
+                          <span className="nf-tool-cuenta">
                             {cuenta === 0 ? 'Sin marcas' : `${cuenta} marcada${cuenta === 1 ? '' : 's'}`}
                           </span>
                         </span>
@@ -2674,7 +2675,7 @@ export default function HojaInspeccion({
                   })}
                 </div>
 
-                <p className="mecano-ayuda">
+                <p className="nf-ayuda">
                   {soloLectura ? (
                     'La hoja está bloqueada. Desbloquéela para agregar o borrar marcas.'
                   ) : (
@@ -2685,10 +2686,10 @@ export default function HojaInspeccion({
                 </p>
 
                 <div className="d-flex align-items-start gap-2 mt-3">
-                  <span className="mecano-sub flex-shrink-0 pt-2" id="mecano-carroceria-etiqueta">
+                  <span className="nf-sub flex-shrink-0 pt-2" id="nf-carroceria-etiqueta">
                     Carrocería
                   </span>
-                  <div className="mecano-carrocerias" role="group" aria-labelledby="mecano-carroceria-etiqueta">
+                  <div className="nf-carrocerias" role="group" aria-labelledby="nf-carroceria-etiqueta">
                     {MODELOS_VEHICULO.map((modelo) => {
                       const activo = tipoVehiculo === modelo.id;
                       return (
@@ -2697,7 +2698,7 @@ export default function HojaInspeccion({
                           type="button"
                           disabled={soloLectura}
                           aria-pressed={activo}
-                          className={`mecano-carroceria ${activo ? 'is-active' : ''}`}
+                          className={`nf-carroceria ${activo ? 'is-active' : ''}`}
                           onClick={() => {
                             setTipoVehiculo(modelo.id);
                             setJsonExportado(null);
@@ -2712,10 +2713,10 @@ export default function HojaInspeccion({
               </div>
 
               {/* Lamina tecnica: plano + cajetin */}
-              <div className="mecano-lamina">
+              <div className="nf-lamina">
                 <div
                   ref={diagramaRef}
-                  className={`mecano-canvas-wrapper ${soloLectura ? 'is-readonly' : ''}`}
+                  className={`nf-canvas-wrapper ${soloLectura ? 'is-readonly' : ''}`}
                   onPointerDown={handleDiagramPointerDown}
                   onPointerUp={finalizarMarcaDiagrama}
                   onPointerCancel={cancelarMarcaDiagrama}
@@ -2726,22 +2727,22 @@ export default function HojaInspeccion({
                   <PlanoVehiculoSVG modeloId={tipoVehiculo} />
 
                   {borradorMarca && categoriaBorrador && (
-                    <div className="mecano-hud-pill">
+                    <div className="nf-hud-pill">
                       <i style={{ backgroundColor: categoriaBorrador.color }} aria-hidden="true" />
                       <span>
                         {categoriaBorrador.etiqueta}, extensión{' '}
-                        <span className="mecano-num">{borradorMarca.tamano.toFixed(1)}%</span>
+                        <span className="nf-num">{borradorMarca.tamano.toFixed(1)}%</span>
                       </span>
                     </div>
                   )}
 
                   {soloLectura && (
-                    <div className="mecano-hud-pill">Hoja bloqueada</div>
+                    <div className="nf-hud-pill">Hoja bloqueada</div>
                   )}
 
                   {borradorMarca && categoriaBorrador && (
                     <div
-                      className="mecano-marker-draft"
+                      className="nf-marker-draft"
                       style={{
                         left: `${borradorMarca.x}%`,
                         top: `${borradorMarca.y}%`,
@@ -2750,7 +2751,7 @@ export default function HojaInspeccion({
                         borderColor: categoriaBorrador.borde,
                       }}
                     >
-                      <span className="mecano-marker-num">{marcas.length + 1}</span>
+                      <span className="nf-marker-num">{marcas.length + 1}</span>
                     </div>
                   )}
 
@@ -2772,7 +2773,7 @@ export default function HojaInspeccion({
                       <div key={marca.id}>
                         <button
                           type="button"
-                          className={`mecano-marker ${esSeleccionada ? 'is-selected' : ''} ${
+                          className={`nf-marker ${esSeleccionada ? 'is-selected' : ''} ${
                             estaEnPulsacion ? 'is-holding-delete' : ''
                           }`}
                           style={{
@@ -2795,12 +2796,12 @@ export default function HojaInspeccion({
                           }}
                           aria-label={`Avería ${marca.numero}: ${cat.etiqueta} en vista ${marca.vista}, tamaño ${marca.tamano}%`}
                         >
-                          <span className="mecano-marker-num">{marca.numero}</span>
+                          <span className="nf-marker-num">{marca.numero}</span>
                         </button>
 
                         {mostrarEliminar && (
                           <div
-                            className="mecano-delete-popover"
+                            className="nf-delete-popover"
                             style={{
                               top: popoverAbajo ? `calc(${marca.y}% + 22px)` : undefined,
                               bottom: !popoverAbajo ? `calc(${100 - marca.y}% + 22px)` : undefined,
@@ -2813,14 +2814,14 @@ export default function HojaInspeccion({
                             <span className="px-1 small fw-semibold">Marca {marca.numero}</span>
                             <button
                               type="button"
-                              className="mecano-btn mecano-btn-peligro"
+                              className="nf-btn nf-btn-peligro"
                               onClick={() => eliminarMarca(marca.id)}
                             >
                               Borrar
                             </button>
                             <button
                               type="button"
-                              className="mecano-btn mecano-btn-fantasma"
+                              className="nf-btn nf-btn-fantasma"
                               onClick={() => setMarcaParaEliminarId(null)}
                             >
                               Cancelar
@@ -2832,7 +2833,7 @@ export default function HojaInspeccion({
                   })}
                 </div>
 
-                <div className="mecano-cajetin">
+                <div className="nf-cajetin">
                   <div>
                     <span>Orden</span>
                     <strong>{vehiculo.ordenServicio || 'Sin asignar'}</strong>
@@ -2859,21 +2860,21 @@ export default function HojaInspeccion({
           {/* Columna derecha */}
           <div className="col-12 col-lg-5 d-flex flex-column gap-3">
             {/* Combustible */}
-            <section className="mecano-panel">
-              <div className="mecano-panel-cab">
-                <h2 className="mecano-h2">Combustible</h2>
-                {combustible <= 15 && <span className="mecano-reserva">En reserva</span>}
+            <section className="nf-panel">
+              <div className="nf-panel-cab">
+                <h2 className="nf-h2">Combustible</h2>
+                {combustible <= 15 && <span className="nf-reserva">En reserva</span>}
               </div>
 
-              <div className="mecano-combustible">
+              <div className="nf-combustible">
                 <MedidorGasolinaSVG porcentaje={combustible} />
 
                 <div>
-                  <div className="mecano-combustible-lectura">
+                  <div className="nf-combustible-lectura">
                     {combustible}%<small>{etiquetaCombustible}</small>
                   </div>
 
-                  <div className="mecano-niveles" role="group" aria-label="Niveles rápidos de combustible">
+                  <div className="nf-niveles" role="group" aria-label="Niveles rápidos de combustible">
                     {NIVELES_COMBUSTIBLE_RAPIDOS.map((nivel) => {
                       const activo = combustible === nivel.porcentaje;
                       return (
@@ -2882,7 +2883,7 @@ export default function HojaInspeccion({
                           type="button"
                           disabled={soloLectura}
                           aria-pressed={activo}
-                          className={`mecano-nivel ${activo ? 'is-active' : ''}`}
+                          className={`nf-nivel ${activo ? 'is-active' : ''}`}
                           onClick={() => {
                             setCombustible(nivel.porcentaje);
                             setJsonExportado(null);
@@ -2894,13 +2895,13 @@ export default function HojaInspeccion({
                     })}
                   </div>
 
-                  <label htmlFor="mecano-combustible-rango" className="visually-hidden">
+                  <label htmlFor="nf-combustible-rango" className="visually-hidden">
                     Ajuste fino de nivel de gasolina
                   </label>
                   <input
-                    id="mecano-combustible-rango"
+                    id="nf-combustible-rango"
                     type="range"
-                    className="mecano-range"
+                    className="nf-range"
                     min="0"
                     max="100"
                     step="5"
@@ -2916,16 +2917,16 @@ export default function HojaInspeccion({
             </section>
 
             {/* Lista sincronizada de averias */}
-            <section className="mecano-panel">
-              <div className="mecano-panel-cab">
-                <h2 className="mecano-h2">Averías registradas</h2>
-                <span className="mecano-contador" aria-label={`${totalAverias} averías`}>
+            <section className="nf-panel">
+              <div className="nf-panel-cab">
+                <h2 className="nf-h2">Averías registradas</h2>
+                <span className="nf-contador" aria-label={`${totalAverias} averías`}>
                   {totalAverias}
                 </span>
               </div>
 
               {totalAverias === 0 ? (
-                <div className="mecano-vacio">
+                <div className="nf-vacio">
                   {soloLectura ? (
                     <>
                       <strong>Sin averías</strong>
@@ -2939,7 +2940,7 @@ export default function HojaInspeccion({
                   )}
                 </div>
               ) : (
-                <ul className="mecano-lista">
+                <ul className="nf-lista">
                   {marcasEstructuradas.map((marca) => {
                     const cat = MAPA_CATEGORIAS[marca.categoria] || CATEGORIAS_AVERIA[0];
                     const esSeleccionada = marcaSeleccionadaId === marca.id;
@@ -2954,16 +2955,16 @@ export default function HojaInspeccion({
                             listaRefs.current.delete(marca.id);
                           }
                         }}
-                        className={`mecano-defect-item ${esSeleccionada ? 'is-selected' : ''}`}
+                        className={`nf-defect-item ${esSeleccionada ? 'is-selected' : ''}`}
                         style={{ borderLeftColor: cat.color }}
                         onClick={() => setMarcaSeleccionadaId(marca.id)}
                       >
-                        <div className="mecano-defect-fila">
-                          <span className="mecano-defect-num">{marca.numero}</span>
-                          <span className="mecano-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
+                        <div className="nf-defect-fila">
+                          <span className="nf-defect-num">{marca.numero}</span>
+                          <span className="nf-tecla" style={{ backgroundColor: cat.color }} aria-hidden="true">
                             {cat.codigo}
                           </span>
-                          <div className="mecano-defect-info">
+                          <div className="nf-defect-info">
                             <strong>{cat.etiqueta}</strong>
                             <span title={`Coordenadas X ${marca.x}%, Y ${marca.y}%`}>
                               {marca.vista}, extensión {marca.tamano}%
@@ -2972,7 +2973,7 @@ export default function HojaInspeccion({
                           {!soloLectura && (
                             <button
                               type="button"
-                              className="mecano-btn mecano-btn-icono"
+                              className="nf-btn nf-btn-icono"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 eliminarMarca(marca.id);
@@ -2986,7 +2987,7 @@ export default function HojaInspeccion({
                         </div>
 
                         {soloLectura ? (
-                          <p className={`mecano-defect-obs-lectura ${marca.observacion ? '' : 'is-vacia'}`}>
+                          <p className={`nf-defect-obs-lectura ${marca.observacion ? '' : 'is-vacia'}`}>
                             {marca.observacion || 'Sin observaciones.'}
                           </p>
                         ) : (
@@ -2997,7 +2998,7 @@ export default function HojaInspeccion({
                             <input
                               id={`obs-${marca.id}`}
                               type="text"
-                              className="mecano-defect-obs"
+                              className="nf-defect-obs"
                               placeholder="Pieza y detalle del daño"
                               value={marca.observacion}
                               onFocus={() => setMarcaSeleccionadaId(marca.id)}
@@ -3013,11 +3014,11 @@ export default function HojaInspeccion({
             </section>
 
             {/* Datos exportados */}
-            <details className="mecano-panel mecano-json">
+            <details className="nf-panel nf-json">
               <summary>
                 <div>
-                  <h2 className="mecano-h2">Datos JSON</h2>
-                  <p className="mecano-sub">
+                  <h2 className="nf-h2">Datos JSON</h2>
+                  <p className="nf-sub">
                     {jsonExportado !== null
                       ? 'Última inspección guardada'
                       : 'Vista previa, se actualiza al editar'}
@@ -3026,9 +3027,9 @@ export default function HojaInspeccion({
                 <IconoChevron />
               </summary>
 
-              <div className="mecano-json-cuerpo">
-                <div className="mecano-json-controles">
-                  <div className="mecano-segmento" role="group" aria-label="Contenido del JSON">
+              <div className="nf-json-cuerpo">
+                <div className="nf-json-controles">
+                  <div className="nf-segmento" role="group" aria-label="Contenido del JSON">
                     <button
                       type="button"
                       className={vistaJson === 'completo' ? 'is-on' : ''}
@@ -3049,7 +3050,7 @@ export default function HojaInspeccion({
 
                   <button
                     type="button"
-                    className={`mecano-btn mecano-btn-claro ${estadoCopiado ? 'is-on' : ''}`}
+                    className={`nf-btn nf-btn-claro ${estadoCopiado ? 'is-on' : ''}`}
                     onClick={handleCopiarJson}
                   >
                     <IconoCopiar />
@@ -3057,7 +3058,7 @@ export default function HojaInspeccion({
                   </button>
                 </div>
 
-                <pre className="mecano-json-pre">{jsonPreviewTexto}</pre>
+                <pre className="nf-json-pre">{jsonPreviewTexto}</pre>
               </div>
             </details>
           </div>
@@ -3065,7 +3066,7 @@ export default function HojaInspeccion({
       </main>
 
       {avisoGuardado && (
-        <div className="mecano-toast" role="status">
+        <div className="nf-toast" role="status">
           <span>
             Inspección guardada con {totalAverias} avería{totalAverias === 1 ? '' : 's'}.
           </span>

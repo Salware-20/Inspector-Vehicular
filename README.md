@@ -107,7 +107,7 @@ No existen scripts de tests ni de formateo automático.
 
 ```text
 .
-├── index.html               # HTML base, lang="es" y título "Mecano - Hoja de Inspección Vehicular"
+├── index.html               # HTML base, lang="es" y título "Novus Fortis - Hoja de Inspección Vehicular"
 ├── vite.config.ts           # Plugin React, React Compiler y devtools solo en desarrollo
 ├── eslint.config.js         # Configuración plana de ESLint
 ├── tsconfig.json            # Referencias a tsconfig.app.json y tsconfig.node.json
@@ -201,7 +201,7 @@ Pulsación en el plano
 
 ```json
 {
-  "sistema": "Mecano",
+  "sistema": "Novus Fortis",
   "tipoVehiculo": "sedan",
   "tipoVehiculoEtiqueta": "Sedán",
   "kilometraje": 45200,
@@ -334,7 +334,7 @@ No hay rutas, navegación entre pantallas ni variables de entorno.
 - **Idioma:** español en interfaz, comentarios, identificadores y etiquetas; `index.html` declara `lang="es"`.
 - **Nomenclatura:** constantes en `MAYUSCULAS_SNAKE_CASE`, funciones y estado en `camelCase`, componentes en español con sufijo `SVG` cuando dibujan vectormente.
 - **Gráficos:** SVG generado por código, sin librería de dibujo; `viewBox` fijo de `880 x 860` y coordenadas de marcas en porcentaje para que escalen con el contenedor.
-- **Estilos:** Bootstrap más un string `ESTILOS_COMPONENTE` inyectado con `<style>` desde el componente, con prefijo `mecano-` para evitar colisiones; `src/index.css` aporta solo el fondo y el reset.
+- **Estilos:** Bootstrap más un string `ESTILOS_COMPONENTE` inyectado con `<style>` desde el componente, con prefijo `nf-` para evitar colisiones; `src/index.css` aporta solo el fondo y el reset.
 - **Interacción:** Pointer Events unificados para ratón y táctil, con `setPointerCapture`, `touch-action: none` y limpieza explícita de animaciones y temporizadores.
 - **Accesibilidad básica:** atributos ARIA (`aria-pressed`, `aria-label`, `role="status"`, texto `visually-hidden`) y soporte de teclado para eliminar.
 - **TypeScript:** configuración estricta, pero el componente principal es `.jsx` con `allowJs: true`; el tipado real se limita a `main.tsx`, `App.tsx` y `vite.config.ts`.
@@ -378,6 +378,7 @@ Registro cronológico de hitos del repositorio y de la documentación. Las horas
 | 2026-11-29 20:02 | Corrección de estructura | `5944a73` | "Segundo Commit para corrección". Se mueven los 20 archivos desde `hoja_de_inspección/` a la raíz del repositorio (renombrados R100, sin cambios de contenido). |
 | 2026-11-29 | Documentación técnica y bitácora | Pendiente de commit | Se reemplaza el README genérico de la plantilla Vite por este documento: arquitectura, stack, modelo de datos, reglas de negocio, integraciones, deuda técnica y registro histórico. No se modifica código de la aplicación. |
 | 2026-11-30 | Rediseño de interfaz | Pendiente de commit | Nueva capa visual: barra superior con acciones, ficha de recepción en celdas, paleta de averías con códigos y conteo, lámina técnica con cajetín, medidor de combustible con arco de nivel, lista con color por categoría, JSON plegable y aviso flotante. Fuentes Barlow y Barlow Condensed empaquetadas con `@fontsource`. Sin cambios en estado, handlers, geometría, modelo de datos, payload ni `onGuardar`. |
+| 2026-11-30 | Cambio de marca | Pendiente de commit | Se reemplaza la marca anterior por Novus Fortis en la barra superior, el título de la página, el campo `sistema` del payload exportado y el prefijo de clases CSS (`nf-`). |
 
 ### Estado del árbol de trabajo al documentar
 
